@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB — Cristiano Ronaldo: Khát Vọng Đế Vương. Hành trình từ cậu bé nghèo Madeira đến vũ điệu đỉnh cao tại kỳ World Cup cuối cùng.">
+  <title>Cristiano Ronaldo — Khát Vọng Đế Vương | KICKOFF HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../Shared/global.css">
+  <link rel="stylesheet" href="story.css">
+
+  <style>
+    /* CR7 Theme — Gold & Black */
+    :root {
+      --story-accent: #D4AF37;
+      --story-accent-glow: rgba(212, 175, 55, 0.3);
+      --story-bg: #000000;
+    }
+
+    /* Title slide specific */
+    .slide-title-hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+    }
+    .slide-title-hero__glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(212,175,55,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .slide-title-hero__pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .slide-title-hero__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .slide-title-hero__eyebrow {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: rgba(212,175,55,0.6);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .slide-title-hero__name {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 0.9;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .slide-title-hero__subtitle {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.2rem, 4vw, 2.5rem);
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      color: #D4AF37;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .slide-title-hero__desc {
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.5);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.9;
+    }
+    .scroll-cue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.5;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-cue span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #D4AF37;
+    }
+    .scroll-cue-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, #D4AF37, transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* Chapter layouts */
+    .story-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: #000;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0;
+    }
+    .story-section + .story-section {
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+    .section-label-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(212,175,55,0.7);
+      border: 1px solid rgba(212,175,55,0.3);
+      padding: 4px 14px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .section-ch-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-headline {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .section-headline .gold { color: #D4AF37; }
+    .story-body-text {
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      line-height: 2;
+    }
+    .story-body-text li {
+      list-style: none;
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .story-body-text li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: #D4AF37;
+    }
+    .story-img-frame {
+      position: relative;
+    }
+    .story-img-frame img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      filter: brightness(0.85) saturate(0.8);
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+    .story-img-frame::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212,175,55,0.15);
+      pointer-events: none;
+    }
+
+    /* Blockquote slide */
+    .blockquote-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      border-top: 1px solid rgba(212,175,55,0.1);
+      padding: 80px 24px;
+    }
+    .big-quote {
+      max-width: 860px;
+      text-align: center;
+    }
+    .big-quote__text {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.5;
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .big-quote__text::before {
+      content: '"';
+      font-family: 'Georgia', serif;
+      font-size: 8rem;
+      color: rgba(212,175,55,0.1);
+      position: absolute;
+      top: -40px;
+      left: -20px;
+      line-height: 1;
+    }
+    .big-quote__author {
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #D4AF37;
+      margin-bottom: 20px;
+    }
+    .big-quote__note {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(212,175,55,0.5);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* Stats slide */
+    .stat-highlight {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(6rem, 18vw, 14rem);
+      font-weight: 700;
+      color: #D4AF37;
+      line-height: 1;
+      text-shadow: 0 0 80px rgba(212,175,55,0.3);
+    }
+    .stat-highlight-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      display: block;
+      margin-top: -8px;
+      margin-bottom: 24px;
+    }
+
+    /* Triad tiles */
+    .triad-section {
+      min-height: 100vh;
+      background: #000;
+      border-top: 1px solid rgba(212,175,55,0.1);
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+    }
+    .triad-tile {
+      background: rgba(212,175,55,0.04);
+      border: 1px solid rgba(212,175,55,0.15);
+      padding: 40px 32px;
+      text-align: center;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .triad-tile:hover {
+      border-color: rgba(212,175,55,0.4);
+      background: rgba(212,175,55,0.07);
+    }
+    .triad-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .triad-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #D4AF37;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .triad-body {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.9;
+    }
+
+    /* Closing slide */
+    .closing-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      border-top: 1px solid rgba(212,175,55,0.1);
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .closing-quote {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      max-width: 800px;
+      margin: 0 auto 24px;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+    .closing-author {
+      font-size: 1rem;
+      letter-spacing: 0.3em;
+      color: #D4AF37;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+    }
+    .btn-shop-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 40px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #D4AF37;
+      border: 1px solid rgba(212,175,55,0.5);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-shop-gold:hover {
+      background: rgba(212,175,55,0.1);
+      border-color: #D4AF37;
+      color: #fff;
+    }
+    .btn-back-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 28px;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.15);
+      text-decoration: none;
+      transition: all 0.3s;
+      margin-right: 16px;
+    }
+    .btn-back-gold:hover {
+      border-color: rgba(212,175,55,0.5);
+      color: #D4AF37;
+    }
+
+    .reveal { opacity: 0; transform: translateY(40px); }
+  </style>
+</head>
+<body style="background:#000; color:#fff;">
+
+  <div id="header-placeholder"></div>
+
+  <!-- ====================================================
+       SLIDE 1: MỞ MÀN — TITLE SLIDE
+       ==================================================== -->
+  <section class="slide-title-hero" id="slide-1" aria-label="Mở màn: Cristiano Ronaldo">
+    <div class="slide-title-hero__glow"></div>
+    <div class="slide-title-hero__pattern"></div>
+
+    <div class="slide-title-hero__content">
+      <span class="slide-title-hero__eyebrow reveal">KICKOFF HUB — CÂU CHUYỆN HUYỀN THOẠI</span>
+      <h1 class="slide-title-hero__name reveal reveal-delay-1">CRISTIANO<br>RONALDO</h1>
+      <p class="slide-title-hero__subtitle reveal reveal-delay-2">KHÁT VỌNG ĐẾ VƯƠNG</p>
+      <p class="slide-title-hero__desc reveal reveal-delay-3">
+        Hành trình từ cậu bé nghèo Madeira đến vũ điệu đỉnh cao tại kỳ World Cup cuối cùng.
+      </p>
+      <div class="scroll-cue reveal reveal-delay-3">
+        <span>Cuộn xuống</span>
+        <div class="scroll-cue-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 2: KHỞI ĐẦU TỪ GIAN KHÓ
+       ==================================================== -->
+  <section class="story-section" id="slide-2" aria-label="Chương 1: Khởi đầu từ gian khó">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 order-lg-2">
+          <div class="story-img-frame reveal">
+            <img src="/Story/img/cr71.jpg"
+                 alt="Cristiano Ronaldo tuổi trẻ"
+                 onerror="this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=900&fit=crop&q=85'">
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <span class="section-ch-num reveal">Chương 01</span>
+          <span class="section-label-tag reveal">The Beginning</span>
+          <h2 class="section-headline reveal reveal-delay-1">KHỞI ĐẦU<br>TỪ <span class="gold">GIAN KHÓ</span></h2>
+          <div class="story-body-text reveal reveal-delay-2">
+            <p>Sinh ra trong một gia đình nghèo tại hòn đảo Madeira cách biệt, cậu bé Cristiano đã phải lớn lên với những thiếu thốn tận cùng về vật chất.</p>
+            <ul style="margin-top: 16px; padding: 0;">
+              <li>Sống dưới mái nhà tôn chật hẹp, dột nát mỗi khi mưa về.</li>
+              <li>Mẹ làm nghề đầu bếp, cha là người làm vườn kiêm quản lý trang phục bóng đá.</li>
+              <li>Quả bóng rách là tài sản duy nhất, và cũng là chiếc chìa khóa duy nhất để cậu bé mở ra cánh cửa thay đổi số phận của cả gia tộc.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 3: CÁNH CỬA ĐẾN VỚI GIẤC MƠ
+       ==================================================== -->
+  <section class="story-section" id="slide-3" aria-label="Chương 2: Cánh cửa đến với giấc mơ">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="story-img-frame reveal">
+            <img src="/Story/img/cr72.jpg"
+                 alt="Manchester United số 7"
+                 onerror="this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=900&fit=crop&q=85'">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <span class="section-ch-num reveal">Chương 02</span>
+          <span class="section-label-tag reveal">The Theatre of Dreams</span>
+          <h2 class="section-headline reveal reveal-delay-1">CÁNH CỬA<br>ĐẾN <span class="gold">GIẤC MƠ</span></h2>
+          <div class="story-body-text reveal reveal-delay-2">
+            <p>Năm 18 tuổi, sau một trận giao hữu làm đảo điên hàng phòng ngự lừng danh của Manchester United, cậu thiếu niên gầy gò đã lọt vào mắt xanh của Sir Alex Ferguson vĩ đại.</p>
+            <p style="margin-top: 16px;">Chiếc áo số <span style="color: #D4AF37; font-weight: 600;">7</span> huyền thoại tại <em>"Nhà hát của những giấc mơ"</em> chính thức được trao tay. Đó không chỉ là một danh xưng — đó là bệ phóng biến một tài năng thô ráp thành một siêu sao toàn cầu với những bước chạy xé toạc hành lang cánh.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 4: NỖI ĐAU VÀ Ý CHÍ THÉP — BLOCKQUOTE
+       ==================================================== -->
+  <section class="blockquote-section" id="slide-4" aria-label="Chương 3: Nỗi đau và ý chí thép">
+    <div class="big-quote">
+      <span class="section-ch-num reveal" style="text-align:center; margin-bottom:24px;">Chương 03 — The Sacrifice</span>
+      <div class="section-label-tag reveal" style="margin-bottom: 32px;">NỖI ĐAU VÀ Ý CHÍ THÉP</div>
+      <p class="big-quote__text reveal reveal-delay-1">
+        Cha tôi qua đời khi tôi đang ở trên sân cỏ chuẩn bị cho trận đấu của ĐTQG. Nỗi đau ấy xé nát tâm can tôi, nhưng tôi biết ông không bao giờ muốn tôi dừng lại. Tôi chọn ở lại thi đấu, vì mỗi bàn thắng tôi ghi từ giây phút đó đều là để gửi lên bầu trời cho ông.
+      </p>
+      <p class="big-quote__author reveal reveal-delay-2">— Cristiano Ronaldo</p>
+      <p class="big-quote__note reveal reveal-delay-3">
+        Anh đã nén đau thương để ra sân chỉ vài giờ sau khi nghe tin dữ, tôi luyện nên một tinh thần thép không một nghịch cảnh nào có thể quật ngã.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 5: KỶ NGUYÊN THỐNG TRỊ — STATS
+       ==================================================== -->
+  <section class="story-section" id="slide-5" aria-label="Chương 4: Kỷ nguyên thống trị">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 text-center text-lg-start">
+          <span class="stat-highlight reveal">5</span>
+          <span class="stat-highlight-label reveal">Quả Bóng Vàng (Ballon d'Or)</span>
+        </div>
+        <div class="col-lg-7">
+          <span class="section-ch-num reveal">Chương 04</span>
+          <span class="section-label-tag reveal">The Glory Era</span>
+          <h2 class="section-headline reveal reveal-delay-1">KỶ NGUYÊN<br><span class="gold">THỐNG TRỊ</span></h2>
+          <div class="story-body-text reveal reveal-delay-2">
+            <p>Bằng niềm kiêu hãnh tột cùng và sự nỗ lực vượt qua mọi giới hạn của cơ thể, Ronaldo đã thiết lập một kỷ nguyên thống trị vô tiền khoáng hậu:</p>
+            <ul style="margin-top: 16px; padding: 0;">
+              <li>5 chức vô địch UEFA Champions League huyền thoại.</li>
+              <li>Vô số chiếc cúp quốc nội tại Anh, Tây Ban Nha và Ý.</li>
+              <li>Trở thành cầu thủ ghi bàn vĩ đại nhất lịch sử bóng đá thế giới.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 6: CÔNG THỨC CỦA MỘT HUYỀN THOẠI — TRIAD
+       ==================================================== -->
+  <section class="triad-section" id="slide-6" aria-label="Chương 5: Công thức huyền thoại">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-ch-num reveal" style="text-align:center;">Chương 05 — The Formula</span>
+        <h2 class="section-headline reveal reveal-delay-1" style="margin-top: 12px;">CÔNG THỨC CỦA<br><span class="gold">MỘT HUYỀN THOẠI</span></h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="triad-tile reveal">
+            <span class="triad-icon">🏋️</span>
+            <h3 class="triad-title">Sự Nỗ Lực Khắc Nghiệt</h3>
+            <p class="triad-body">Luôn là người đến sân tập đầu tiên khi bình minh chưa rạng và là người cuối cùng rời đi khi đèn đã tắt. Kỷ luật tự giác ở mức độ tàn nhẫn đối với bản thân.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="triad-tile reveal reveal-delay-1">
+            <span class="triad-icon">👑</span>
+            <h3 class="triad-title">Niềm Kiêu Hãnh Đế Vương</h3>
+            <p class="triad-body">Không bao giờ chấp nhận vị trí thứ hai. Khát khao chứng minh mình là người xuất sắc nhất chính là nguồn nhiên liệu vĩnh cửu giúp anh đập tan mọi lời hoài nghi.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="triad-tile reveal reveal-delay-2">
+            <span class="triad-icon">🔥</span>
+            <h3 class="triad-title">Khát Khao Chưa Tắt</h3>
+            <p class="triad-body">Dù đã chạm tay vào mọi vinh quang đỉnh cao mà một cầu thủ có thể mơ ước, ngọn lửa đam mê trong lồng ngực người đàn ông ấy vẫn rực cháy như ngày đầu tiên.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 7: GIẤC MƠ CUỐI CÙNG — THE LAST DANCE
+       ==================================================== -->
+  <section class="story-section" id="slide-7" aria-label="Chương 6: Giấc mơ cuối cùng">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 order-lg-2">
+          <div class="story-img-frame reveal">
+            <img src="/Story/img/cr73.jpg"
+                 alt="Cristiano Ronaldo tại World Cup"
+                 onerror="this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=900&fit=crop&q=85'">
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <span class="section-ch-num reveal">Chương 06 — The Last Dance</span>
+          <span class="section-label-tag reveal" style="margin-top: 8px;">GIẤC MƠ CUỐI CÙNG</span>
+          <h2 class="section-headline reveal reveal-delay-1" style="margin-top: 16px;">VŨ ĐIỆU<br><span class="gold">CUỐI CÙNG</span></h2>
+          <div class="story-body-text reveal reveal-delay-2">
+            <p>Trải qua bao thăng trầm và những năm tháng huy hoàng, thời gian đã để lại dấu vết trên những bước chạy. Ở tuổi ngoài 40, kỳ World Cup 2026 sắp tới chính là <strong style="color:#D4AF37">"Vũ điệu cuối cùng"</strong> của một vị vua.</p>
+            <p style="margin-top: 16px;">Anh đã có Euro, đã có Nations League, nhưng chiếc Cúp Vàng Thế Giới vẫn là mảnh ghép còn thiếu duy nhất để hoàn hảo hóa bức tranh huyền thoại của mình. Đây không chỉ là một giải đấu thông thường, đây là ước mơ cả đời, là định mệnh mà anh bắt buộc phải đạt được bằng mọi giá, bằng từng giọt mồ hôi và máu cuối cùng trên thảm cỏ Bắc Mỹ.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 8: KẾT MÀN — CLOSING SLIDE
+       ==================================================== -->
+  <section class="closing-section" id="slide-8" aria-label="Kết màn">
+    <div>
+      <p class="closing-quote reveal">
+        "Tài năng mà không có sự nỗ lực<br>thì chẳng là gì cả."
+      </p>
+      <p class="closing-author reveal reveal-delay-1">— Cristiano Ronaldo</p>
+      <div class="reveal reveal-delay-2">
+        <a href="story-index.html" class="btn-back-gold">← Câu chuyện khác</a>
+        <a href="../Shop/shop.html" class="btn-shop-gold">Khám phá áo đấu CR7 →</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../Shared/global.js"></script>
+
+  <!-- GSAP & Lenis Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.36/dist/lenis.min.js"></script>
+  <script src="story-detail.js"></script>
+</body>
+</html>

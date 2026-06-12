@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB — Tin tức bóng đá World Cup 2026 mới nhất. Cập nhật nhanh nhất về các đội tuyển, cầu thủ và sự kiện.">
+  <title>Tin Tức — KICKOFF HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../Shared/global.css">
+  <link rel="stylesheet" href="news.css">
+</head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <!-- ======================================================================
+       PAGE HERO / SUBPAGE BANNER
+       ====================================================================== -->
+  <section class="subpage-banner">
+    <video class="subpage-banner-video" autoplay loop muted playsinline src=""></video>
+    <div class="subpage-banner-overlay"></div>
+    <div class="subpage-banner-content container">
+      <h1 class="subpage-banner-title">MATCH CENTER & NEWS</h1>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FILTER & SEARCH BAR
+       ====================================================================== -->
+  <div class="filter-bar" id="filterBar">
+    <div class="container">
+      <div class="filter-bar-inner">
+
+        <!-- Category Filter Buttons -->
+        <div class="filter-btn-group" role="group" aria-label="Lọc theo danh mục">
+          <button class="filter-pill active" data-filter="all" id="filter-all">Tất cả</button>
+          <button class="filter-pill" data-filter="argentina" id="filter-argentina">🇦🇷 Argentina</button>
+          <button class="filter-pill" data-filter="portugal" id="filter-portugal">🇵🇹 Bồ Đào Nha</button>
+          <button class="filter-pill" data-filter="brazil" id="filter-brazil">🇧🇷 Brazil</button>
+          <button class="filter-pill" data-filter="france" id="filter-france">🇫🇷 Pháp</button>
+          <button class="filter-pill" data-filter="england" id="filter-england">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anh</button>
+          <button class="filter-pill" data-filter="event" id="filter-event">🏆 Sự Kiện</button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="newsSearch" class="search-input" placeholder="Tìm kiếm tin tức..." aria-label="Tìm kiếm tin tức">
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       NEWS GRID
+       ====================================================================== -->
+  <section class="section-pad-sm" aria-label="Danh sách tin tức">
+    <div class="container">
+
+      <!-- Results count -->
+      <p class="news-result-count reveal" id="newsResultCount">Đang hiển thị <strong id="visibleCount">9</strong> tin tức</p>
+
+      <div class="news-grid" id="newsGrid">
+
+        <!-- ── Article 1 ── -->
+        <article class="news-item reveal" data-category="argentina">
+          <div class="news-item-img-wrap">
+            <img src="./img/messi.jpg" alt="Messi Argentina" loading="lazy" class="news-item-img">
+            <span class="news-tag">Argentina</span>
+          </div>
+          <div class="news-item-body">
+            <h2 class="news-item-title">Messi tuyên bố: "Chúng tôi sẵn sàng bảo vệ chức vô địch thế giới"</h2>
+            <p class="news-item-excerpt">Thuyền trưởng Albiceleste khẳng định tinh thần đội bóng đang ở mức cao nhất, sẵn sàng đối đầu mọi đối thủ tại World Cup 2026.</p>
+            <div class="news-item-footer">
+              <time>01/06/2026</time>
+              <a href="news-detail-1.html" class="news-item-link">Đọc tiếp →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Article 2 ── -->
+        <article class="news-item reveal reveal-delay-1" data-category="portugal">
+          <div class="news-item-img-wrap">
+            <img src="./img/ronaldo.jpg" alt="Ronaldo Portugal" loading="lazy" class="news-item-img">
+            <span class="news-tag">Bồ Đào Nha</span>
+          </div>
+          <div class="news-item-body">
+            <h2 class="news-item-title">Ronaldo và kỳ World Cup cuối cùng: Giấc mơ còn dang dở</h2>
+            <p class="news-item-excerpt">CR7 tuyên bố đây là kỳ World Cup cuối cùng, nhưng lửa đam mê trong mắt anh vẫn chưa bao giờ tắt. Bồ Đào Nha quyết giành cúp vàng.</p>
+            <div class="news-item-footer">
+              <time>31/05/2026</time>
+              <a href="news-detail-2.html" class="news-item-link">Đọc tiếp →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Article 3 ── -->
+        <article class="news-item reveal reveal-delay-2" data-category="brazil">
+          <div class="news-item-img-wrap">
+            <img src="./img/neymar.jpg" alt="Brazil Neymar" loading="lazy" class="news-item-img">
+            <span class="news-tag">Brazil</span>
+          </div>
+          <div class="news-item-body">
+            <h2 class="news-item-title">Neymar trở lại đỉnh cao phong độ, Brazil hừng hực khí thế chinh phục</h2>
+            <p class="news-item-excerpt">Sau chấn thương dài hạn, Neymar Jr. thi đấu xuất sắc trong các buổi tập luyện, cho thấy anh đã hoàn toàn phục hồi và sẵn sàng bùng nổ.</p>
+            <div class="news-item-footer">
+              <time>30/05/2026</time>
+              <a href="news-detail-3.html" class="news-item-link">Đọc tiếp →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Article 4 ── -->
+        <article class="news-item reveal" data-category="france">
+          <div class="news-item-img-wrap">
+            <img src="./img/mbappe.jpg" alt="France stadium" loading="lazy" class="news-item-img">
+            <span class="news-tag">Pháp</span>
+          </div>
+          <div class="news-item-body">
+            <h2 class="news-item-title">Mbappé lãnh đội tuyển Pháp với tham vọng vô địch lần ba trong lịch sử</h2>
+            <p class="news-item-excerpt">Siêu sao trẻ của PSG và Real Madrid đang trong giai đoạn đỉnh cao phong độ, trở thành mũi nhọn tấn công nguy hiểm nhất châu Âu.</p>
+            <div class="news-item-footer">
+              <time>29/05/2026</time>
+              <a href="news-detail-4.html" class="news-item-link">Đọc tiếp →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Article 5 ── -->
+        <article class="news-item reveal reveal-delay-1" data-category="event">
+          <div class="news-item-img-wrap">
+            <img src="./img/sân vận động.jpg" alt="World Cup 2026 Trophy" loading="lazy" class="news-item-img">
+            <span class="news-tag news-tag--event">🏆 Sự Kiện</span>
+          </div>
+          <div class="news-item-body">
+            <h2 class="news-item-title">16 sân vận động lịch sử sẵn sàng tiếp đón kỳ World Cup vĩ đại nhất mọi thời đại</h2>
+            <p class="news-item-excerpt">Từ MetLife Stadium New York đến SoFi Stadium Los Angeles, những công trình kiến trúc kỳ vĩ đang chờ đón 5 triệu khán giả từ khắp nơi.</p>
+            <div class="news-item-footer">
+              <time>28/05/2026</time>
+              <a href="news-detail-5.html" class="news-item-link">Đọc tiếp →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Article 6 ── -->
+        <article class="news-item reveal reveal-delay-2" data-category="england">
+          <div class="news-item-img-wrap">
+            <img src="./img/tuyển anh.jpg" alt="England football" loading="lazy" class="news-item-img">
+            <span class="news-tag">Anh</span>
+          </div>
+          <div class="news-item-body">
+            <h2 class="news-item-title">Tuyển Anh: Thế hệ vàng mới nhất thách thức định nghĩa "it's coming home"</h2>
+            <p class="news-item-excerpt">Bellingham, Saka, và Foden dẫn đầu một đội tuyển Tam sư trẻ trung nhất trong nhiều thập kỷ, quyết tâm chấm dứt 60 năm chờ đợi.</p>
+            <div class="news-item-footer">
+              <time>27/05/2026</time>
+              <a href="news-detail-6.html" class="news-item-link">Đọc tiếp →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Article 7 ── -->
+        <article class="news-item reveal" data-category="argentina">
+          <div class="news-item-img-wrap">
+            <img src="./img/Scaloni.jpg" alt="Argentina training" loading="lazy" class="news-item-img">
+            <span class="news-tag">Argentina</span>
+          </div>
+          <div class="news-item-body">
+            <h2 class="news-item-title">Scaloni tiết lộ sơ đồ chiến thuật bí mật sẽ áp dụng tại World Cup 2026</h2>
+            <p class="news-item-excerpt">HLV trưởng Argentina đã chuẩn bị một chiến thuật hoàn toàn mới, linh hoạt và khó đoán, được xem là vũ khí bí mật cho kỳ đăng quang lần này.</p>
+            <div class="news-item-footer">
+              <time>26/05/2026</time>
+              <a href="news-detail-7.html" class="news-item-link">Đọc tiếp →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Article 8 ── -->
+        <article class="news-item reveal reveal-delay-1" data-category="event">
+          <div class="news-item-img-wrap">
+            <img src="./img/Adidas.jpg" alt="World Cup ball" loading="lazy" class="news-item-img">
+            <span class="news-tag news-tag--event">🏆 Sự Kiện</span>
+          </div>
+          <div class="news-item-body">
+            <h2 class="news-item-title">Adidas giới thiệu quả bóng chính thức World Cup 2026: Công nghệ đột phá</h2>
+            <p class="news-item-excerpt">Quả bóng "ADIDAS ELARA" được trang bị chip theo dõi chuyển động bên trong, cho phép theo dõi tốc độ và quỹ đạo bay theo thời gian thực.</p>
+            <div class="news-item-footer">
+              <time>25/05/2026</time>
+              <a href="news-detail-8.html" class="news-item-link">Đọc tiếp →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Article 9 ── -->
+        <article class="news-item reveal reveal-delay-2" data-category="brazil">
+          <div class="news-item-img-wrap">
+            <img src="./img/Vinicius Jr.jpg" alt="Brazil team" loading="lazy" class="news-item-img">
+            <span class="news-tag">Brazil</span>
+          </div>
+          <div class="news-item-body">
+            <h2 class="news-item-title">Vinicius Jr.: "Đã đến lúc Brazil lấy lại ngôi vị số 1 thế giới"</h2>
+            <p class="news-item-excerpt">Tiền đạo của Real Madrid khẳng định thế hệ cầu thủ Brazil hiện tại là xuất sắc nhất từ trước đến nay, và sẵn sàng đặt dấu ấn lịch sử.</p>
+            <div class="news-item-footer">
+              <time>24/05/2026</time>
+              <a href="news-detail-9.html" class="news-item-link">Đọc tiếp →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- No results state -->
+      <div class="no-results" id="noResults" style="display: none;">
+        <div class="no-results-icon">🔍</div>
+        <h3>Không tìm thấy kết quả</h3>
+        <p>Thử từ khóa khác hoặc bỏ bộ lọc danh mục.</p>
+        <button class="btn-outline-gold" id="clearFilters">Xóa bộ lọc</button>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../Shared/global.js"></script>
+  <script src="news.js"></script>
+</body>
+</html>

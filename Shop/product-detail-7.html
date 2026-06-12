@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB — Chi tiết sản phẩm World Cup 2026.">
+  <title>Chi Tiết Sản Phẩm — KICKOFF HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../Shared/global.css">
+  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="product-detail.css">
+</head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <!-- Page Hero / Subpage Banner -->
+<section class="subpage-banner">
+
+    <img src="img/BÌA.jpg"
+         alt="Banner"
+         style="
+         position:absolute;
+         top:0;
+         left:0;
+         width:100%;
+         height:100%;
+         object-fit:cover;
+         z-index:0;">
+
+
+    <!-- Ảnh nền banner -->
+    <div class="subpage-banner-overlay"></div>
+
+    <div class="subpage-banner-content container">
+        <span class="banner-tag">SHOP</span>
+
+        <h1 class="subpage-banner-title">
+            TRANG PHỤC &<br>
+            <span>GIÀY BÓNG ĐÁ</span>
+        </h1>
+
+        <p class="banner-desc">
+            Sản phẩm chính hãng – Chất lượng đỉnh cao
+        </p>
+    </div>
+
+    <!-- 4 ô thông tin phía dưới -->
+    <div class="banner-features">
+        <div class="feature-item">
+            <i class="bi bi-patch-check"></i>
+            <div>
+                <h4>CHÍNH HÃNG 100%</h4>
+                <p>Cam kết sản phẩm chính hãng</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="bi bi-arrow-repeat"></i>
+            <div>
+                <h4>ĐỔI TRẢ DỄ DÀNG</h4>
+                <p>Đổi trả trong vòng 7 ngày</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="bi bi-truck"></i>
+            <div>
+                <h4>GIAO HÀNG TOÀN QUỐC</h4>
+                <p>Freeship đơn từ 500.000đ</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="bi bi-shield-check"></i>
+            <div>
+                <h4>THANH TOÁN AN TOÀN</h4>
+                <p>Nhiều hình thức thanh toán</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+  <!-- Product Detail Section -->
+  <section class="section-pad-sm product-detail-section">
+    <div class="container">
+      
+      <!-- Nút quay lại -->
+      <a href="shop.html" class="btn-back-shop mb-4 d-inline-block">
+        <i class="fas fa-arrow-left me-2"></i> Trở về cửa hàng
+      </a>
+
+      <div class="row g-5">
+        
+        <!-- Left Column: Product Image -->
+        <div class="col-md-6">
+          <div class="product-gallery">
+            <div class="main-image-wrap">
+              <img src="img/BỘ SƯU TẬP BÓNG MINI LỊCH SỬ WORLD CUP.jpg" alt="BỘ SƯU TẬP BÓNG MINI LỊCH SỬ WORLD CUP" class="main-image" id="productMainImg">
+            </div>
+            <!-- Thumbnails (Optional, có thể thêm sau) -->
+          </div>
+        </div>
+
+        <!-- Right Column: Product Info & Actions -->
+        <div class="col-md-6">
+          <div class="product-info-wrap">
+            <span class="product-cat-label mb-2 d-inline-block">Áo Đấu</span>
+            <h1 class="product-detail-name">BỘ SƯU TẬP BÓNG MINI LỊCH SỬ WORLD CUP</h1>
+            
+            <div class="product-price-wrap mb-4">
+              <span class="product-detail-price">5.500.000 ₫</span>
+            </div>
+
+
+            <!-- Quantity Selection -->
+            <div class="product-options mb-4">
+              <h4 class="option-title">Số Lượng:</h4>
+              <div class="quantity-selector">
+                <button type="button" class="qty-btn qty-minus" id="qtyMinus"><i class="fas fa-minus"></i></button>
+                <input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="99">
+                <button type="button" class="qty-btn qty-plus" id="qtyPlus"><i class="fas fa-plus"></i></button>
+              </div>
+            </div>
+
+            <!-- Add to Cart Button -->
+            <button class="btn-add-cart-large w-100 mb-4" id="btnDetailAddCart"
+                    data-id="jersey-arg-home"
+                    data-name="ÁO BÓNG ĐÁ ARGENTINA WC2026"
+                    data-price="2500000"
+                    data-img="img/ÁO BÓNG ĐÁ ARGENTINA WC2026.png"
+                    data-category="jersey">
+              THÊM VÀO GIỎ HÀNG
+            </button>
+
+            <!-- Product Description -->
+            <div class="product-description mt-5">
+<!-- ── Bộ sưu tập bóng mini lịch sử World Cup  ── -->
+ <h3 class="desc-title">Thông tin chi tiết</h3>
+
+<div class="desc-content">
+
+  <p>
+    <strong>Bộ Sưu Tập Bóng Mini FIFA World Cup 2026™ adidas</strong>
+  </p>
+
+  <p>
+    Hãy trở thành một phần của lịch sử bóng đá thế giới với Bộ sưu tập Bóng Mini
+    FIFA World Cup 2026™. Mỗi quả bóng không chỉ là một món đồ lưu niệm mà còn là
+    biểu tượng của những khoảnh khắc huyền thoại, những chiến thắng đáng nhớ và
+    niềm đam mê bất tận dành cho môn thể thao vua.
+  </p>
+
+  <p>
+    Lấy cảm hứng từ giải đấu danh giá nhất hành tinh, bộ sưu tập tái hiện tinh thần
+    đoàn kết, khát vọng chinh phục và cảm xúc bùng nổ của hàng triệu người hâm mộ
+    trên khắp thế giới.
+  </p>
+
+  <h5>🌟 ĐIỂM NỔI BẬT</h5>
+
+  <ul>
+    <li>Thiết kế mini nhỏ gọn, phù hợp để trưng bày, sưu tầm hoặc làm quà tặng.</li>
+    <li>Lấy cảm hứng từ FIFA World Cup 2026™ – ngày hội bóng đá lớn nhất hành tinh.</li>
+    <li>Tái hiện tinh thần đoàn kết, đam mê và niềm tự hào của người hâm mộ bóng đá.</li>
+    <li>Phù hợp cho fan bóng đá, nhà sưu tầm hoặc người yêu thích sản phẩm adidas.</li>
+  </ul>
+
+  <h5>📌 THÔNG TIN SẢN PHẨM</h5>
+
+  <ul>
+    <li><strong>Tên sản phẩm:</strong> Bộ sưu tập Bóng Mini FIFA World Cup 2026™</li>
+    <li><strong>Thương hiệu:</strong> adidas</li>
+    <li><strong>Giải đấu:</strong> FIFA World Cup 2026™</li>
+    <li><strong>Loại sản phẩm:</strong> Bóng mini lưu niệm / sưu tầm</li>
+    <li><strong>Mục đích sử dụng:</strong> Trưng bày, sưu tầm, làm quà tặng hoặc trang trí</li>
+    <li><strong>Đối tượng phù hợp:</strong> Người hâm mộ bóng đá, fan World Cup, nhà sưu tầm</li>
+  </ul>
+
+  <h5>⚽ GIÁ TRỊ SƯU TẦM</h5>
+
+  <p>
+    Dù được đặt trong phòng, trên bàn làm việc hay trong tủ trưng bày, mỗi quả bóng
+    mini đều là lời khẳng định cho tình yêu bóng đá và niềm tự hào của người hâm mộ.
+    Đây là món phụ kiện ý nghĩa giúp lưu giữ không khí sôi động của FIFA World Cup
+    2026™ trong cuộc sống hằng ngày.
+  </p>
+
+</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../Shared/global.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

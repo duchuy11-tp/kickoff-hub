@@ -1,0 +1,952 @@
+/* ==========================================================================
+   KICKOFF HUB — Global Design System
+   Author: Senior Frontend Engineer
+   Version: 2.1 (Font Update + Vietnamese Support)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. GOOGLE FONTS IMPORT
+   - Oswald      : Heading display — thể thao, mạnh mẽ, hỗ trợ tiếng Việt
+   - Be Vietnam Pro : Body text — sạch, rõ ràng, hỗ trợ tiếng Việt hoàn hảo
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+/* --------------------------------------------------------------------------
+   2. CSS CUSTOM PROPERTIES (Design Tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colors */
+  --clr-bg-deep:      #08091a;
+  --clr-bg-base:      #0a0e1a;
+  --clr-bg-surface:   #0f1528;
+  --clr-bg-elevated:  #151c35;
+  --clr-gold:         #facc15;
+  --clr-gold-dim:     rgba(250, 204, 21, 0.12);
+  --clr-gold-glow:    rgba(250, 204, 21, 0.35);
+  --clr-white:        #ffffff;
+  --clr-text-primary: #f0f4ff;
+  --clr-text-muted:   rgba(240, 244, 255, 0.55);
+  --clr-text-faint:   rgba(240, 244, 255, 0.3);
+
+  /* Glass Effect */
+  --glass-bg:           rgba(255, 255, 255, 0.04);
+  --glass-bg-hover:     rgba(255, 255, 255, 0.07);
+  --glass-border:       rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(250, 204, 21, 0.4);
+  --glass-blur:         blur(16px);
+
+  /* Typography — Hỗ trợ tiếng Việt hoàn toàn */
+  --font-display: 'Oswald', 'Arial Black', sans-serif;
+  --font-body:    'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+
+  /* Spacing Scale */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  7rem;
+  --space-2xl: 10rem;
+
+  /* Border Radius */
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --radius-xl:   36px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-gold:   0 0 40px rgba(250, 204, 21, 0.15);
+  --shadow-card:   0 4px 32px rgba(0, 0, 0, 0.5);
+  --shadow-nav:    0 8px 32px rgba(0, 0, 0, 0.6);
+
+  /* Easing (Spring physics) */
+  --ease-spring:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:        cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:     cubic-bezier(0.65, 0, 0.35, 1);
+  --transition-base: 500ms var(--ease-spring);
+  --transition-fast: 250ms var(--ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   3. CSS RESET & BASE
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: transparent; /* Canvas tự vẽ nền — không che canvas */
+  color: var(--clr-text-primary);
+  line-height: 1.6;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Noise grain overlay — disabled: canvas handles background now */
+body::before {
+  display: none;
+}
+
+::selection {
+  background: var(--clr-gold);
+  color: var(--clr-bg-deep);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track  { background: var(--clr-bg-deep); }
+::-webkit-scrollbar-thumb  { background: var(--clr-gold-dim); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--clr-gold); }
+
+/* --------------------------------------------------------------------------
+   4. TYPOGRAPHY UTILITIES
+   -------------------------------------------------------------------------- */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+
+.text-gold  { color: var(--clr-gold); }
+.text-muted { color: var(--clr-text-muted); }
+.text-faint { color: var(--clr-text-faint); }
+
+/* Eyebrow tag — precedes major headings */
+.eyebrow-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--clr-gold-dim);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clr-gold);
+  margin-bottom: 1rem;
+}
+
+.eyebrow-tag::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clr-gold);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.75); }
+}
+
+/* --------------------------------------------------------------------------
+   5. GLASS PANEL UTILITY
+   -------------------------------------------------------------------------- */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg);
+}
+
+.glass-panel-sm {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+}
+
+/* Double-Bezel (Doppelrand) card */
+.doppelrand {
+  padding: 5px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.03);
+}
+.doppelrand-inner {
+  border-radius: calc(var(--radius-xl) - 5px);
+  background: var(--clr-bg-surface);
+  overflow: hidden;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.06);
+}
+
+/* --------------------------------------------------------------------------
+   6. BUTTON SYSTEM
+   -------------------------------------------------------------------------- */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  border-radius: var(--radius-pill);
+  background: var(--clr-gold);
+  color: var(--clr-bg-deep);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  will-change: transform;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--clr-gold-glow);
+  color: var(--clr-bg-deep);
+}
+
+.btn-gold:active { transform: scale(0.98) translateY(0); }
+
+/* Button-in-Button icon */
+.btn-gold .btn-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(8, 9, 26, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast);
+}
+
+.btn-gold:hover .btn-icon {
+  transform: translateX(3px) translateY(-2px) scale(1.1);
+}
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 26px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--clr-gold);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.btn-outline-gold:hover {
+  background: var(--clr-gold-dim);
+  border-color: var(--clr-gold);
+  color: var(--clr-gold);
+}
+
+/* --------------------------------------------------------------------------
+   7. SCROLL REVEAL ANIMATION
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 100ms; }
+.reveal-delay-2 { transition-delay: 200ms; }
+.reveal-delay-3 { transition-delay: 350ms; }
+.reveal-delay-4 { transition-delay: 500ms; }
+
+/* --------------------------------------------------------------------------
+   8. HEADER STYLES
+   -------------------------------------------------------------------------- */
+#site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 10px 16px;
+  transition: all var(--transition-base);
+}
+
+.nav-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  gap: 8px;
+  background: rgba(8, 9, 26, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-nav);
+  overflow: visible;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  color: var(--clr-white);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.nav-logo span { color: var(--clr-gold); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  flex-shrink: 1;
+}
+
+.nav-links a {
+  display: block;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--clr-text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--clr-white);
+  background: var(--glass-bg-hover);
+}
+
+.nav-links a.active { color: var(--clr-gold); }
+
+.nav-actions {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.nav-icon-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-text-muted);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.nav-icon-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  color: var(--clr-gold);
+}
+
+/* Cart badge */
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--clr-gold);
+  color: var(--clr-bg-deep);
+  font-size: 10px;
+  font-weight: 800;
+  display: none; /* shown by JS */
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hamburger-line {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--clr-text-muted);
+  border-radius: 2px;
+  transition: transform 400ms var(--ease-spring), opacity 300ms ease;
+  transform-origin: center;
+}
+
+.nav-hamburger.open .hamburger-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.open .hamburger-line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile menu overlay */
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: rgba(8, 9, 26, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms var(--ease-out);
+  overflow-y: auto;
+  padding: 40px 0;
+}
+
+.mobile-menu-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.mobile-menu-overlay a {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  letter-spacing: 0.06em;
+  color: var(--clr-text-muted);
+  text-decoration: none;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: color var(--transition-fast), transform 600ms var(--ease-spring), opacity 600ms var(--ease-out);
+}
+
+.mobile-menu-overlay.open a {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.mobile-menu-overlay a:hover { color: var(--clr-gold); }
+
+.mobile-menu-overlay.open a:nth-child(1) { transition-delay: 60ms; }
+.mobile-menu-overlay.open a:nth-child(2) { transition-delay: 120ms; }
+.mobile-menu-overlay.open a:nth-child(3) { transition-delay: 180ms; }
+.mobile-menu-overlay.open a:nth-child(4) { transition-delay: 240ms; }
+.mobile-menu-overlay.open a:nth-child(5) { transition-delay: 300ms; }
+
+/* --------------------------------------------------------------------------
+   9. FOOTER STYLES
+   -------------------------------------------------------------------------- */
+#site-footer {
+  background: var(--clr-bg-deep);
+  border-top: 1px solid var(--glass-border);
+  padding: 60px 0 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: 0.08em;
+  color: var(--clr-white);
+  text-decoration: none;
+}
+.footer-logo span { color: var(--clr-gold); }
+
+.footer-tagline {
+  font-size: 0.82rem;
+  color: var(--clr-text-faint);
+  margin-top: 8px;
+  letter-spacing: 0.04em;
+}
+
+.footer-heading {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--clr-gold);
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 0.875rem;
+  color: var(--clr-text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover { color: var(--clr-white); }
+
+.footer-divider {
+  border: none;
+  border-top: 1px solid var(--glass-border);
+  margin: 40px 0 20px;
+}
+
+.footer-bottom { font-size: 0.78rem; color: var(--clr-text-faint); }
+
+.social-links { display: flex; gap: 10px; }
+
+.social-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: all var(--transition-fast);
+}
+
+.social-link:hover {
+  background: var(--clr-gold-dim);
+  border-color: var(--clr-gold-glow);
+  color: var(--clr-gold);
+  transform: translateY(-3px);
+}
+
+/* --------------------------------------------------------------------------
+   10. SECTION LAYOUT UTILITIES
+   -------------------------------------------------------------------------- */
+.section-pad    { padding-top: var(--space-xl);    padding-bottom: var(--space-xl); }
+.section-pad-sm { padding-top: var(--space-lg);    padding-bottom: var(--space-lg); }
+.page-hero-pad  { padding-top: 140px; }
+
+.gold-accent-line {
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--clr-gold);
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  .nav-links    { display: none; }
+  .nav-hamburger { display: flex; }
+  :root { --space-xl: 4rem; --space-2xl: 6rem; }
+}
+
+@media (max-width: 768px) {
+  :root { --space-xl: 3rem; --space-lg: 2.5rem; }
+  #site-header { padding: 10px 16px; }
+}
+
+
+/* ==========================================================================
+   12. THEME & DARK/LIGHT MODE
+   ========================================================================== */
+:root[data-theme="light"] {
+  --clr-bg-deep:      #f0f4ff;
+  --clr-bg-base:      #ffffff;
+  --clr-bg-surface:   #e2e8f0;
+  --clr-bg-elevated:  #cbd5e1;
+  --clr-white:        #08091a;
+  --clr-text-primary: #0f1528;
+  --clr-text-muted:   rgba(8, 9, 26, 0.65);
+  --clr-text-faint:   rgba(8, 9, 26, 0.4);
+  --glass-bg:         rgba(0, 0, 0, 0.03);
+  --glass-bg-hover:   rgba(0, 0, 0, 0.06);
+  --glass-border:     rgba(0, 0, 0, 0.1);
+}
+
+body, #site-header, #site-footer, .glass-panel, .btn-gold, .btn-outline-gold {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* ==========================================================================
+   13. CUSTOM CURSOR
+   ========================================================================== */
+body {
+  cursor: none;
+}
+
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--clr-gold);
+}
+
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--clr-gold);
+  transition: width 0.1s ease, height 0.1s ease, background 0.1s ease;
+}
+
+.cursor-ring.hover {
+  width: 60px;
+  height: 60px;
+  background: rgba(250, 204, 21, 0.1);
+  border-color: rgba(250, 204, 21, 0.5);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* ==========================================================================
+   14. NAVBAR SCROLLED
+   ========================================================================== */
+#site-header.navbar-scrolled {
+  padding: 8px 24px;
+}
+#site-header.navbar-scrolled .nav-pill {
+  background: rgba(2, 6, 23, 0.8);
+  border-bottom: 2px solid var(--clr-gold);
+}
+
+/* ==========================================================================
+   15. MICRO-INTERACTIONS (CARDS & BUTTONS)
+   ========================================================================== */
+/* Hover Card Effect */
+.hover-card {
+  transition: transform 0.4s var(--ease-spring);
+  overflow: hidden;
+  position: relative;
+}
+.hover-card img {
+  transition: transform 0.6s var(--ease-spring);
+}
+.hover-card .hover-action-btn {
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: bottom 0.4s var(--ease-spring), opacity 0.4s ease;
+}
+.hover-card:hover {
+  transform: translateY(-10px);
+}
+.hover-card:hover img {
+  transform: scale(1.05);
+}
+.hover-card:hover .hover-action-btn {
+  bottom: 20px;
+  opacity: 1;
+}
+
+/* Button Shine Sweep Once */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-20deg);
+  z-index: 1;
+}
+.btn-shine:hover::after {
+  animation: shine-sweep 0.6s ease-out forwards;
+}
+@keyframes shine-sweep {
+  100% { left: 200%; }
+}
+
+/* Staggered Reveal (Waterfall) */
+.stagger-item:nth-child(1) { animation-delay: 0.1s; }
+.stagger-item:nth-child(2) { animation-delay: 0.2s; }
+.stagger-item:nth-child(3) { animation-delay: 0.3s; }
+.stagger-item:nth-child(4) { animation-delay: 0.4s; }
+.stagger-item:nth-child(5) { animation-delay: 0.5s; }
+
+
+/* ==========================================================================
+   12. THEME & DARK/LIGHT MODE
+   ========================================================================== */
+:root[data-theme="light"] {
+  --clr-bg-deep:      #f0f4ff;
+  --clr-bg-base:      #ffffff;
+  --clr-bg-surface:   #e2e8f0;
+  --clr-bg-elevated:  #cbd5e1;
+  --clr-white:        #08091a;
+  --clr-text-primary: #0f1528;
+  --clr-text-muted:   rgba(8, 9, 26, 0.65);
+  --clr-text-faint:   rgba(8, 9, 26, 0.4);
+  --glass-bg:         rgba(0, 0, 0, 0.03);
+  --glass-bg-hover:   rgba(0, 0, 0, 0.06);
+  --glass-border:     rgba(0, 0, 0, 0.1);
+}
+
+body, #site-header, #site-footer, .glass-panel, .btn-gold, .btn-outline-gold {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* ==========================================================================
+   13. CUSTOM CURSOR
+   ========================================================================== */
+body {
+  cursor: none;
+}
+
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--clr-gold);
+}
+
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--clr-gold);
+  transition: width 0.1s ease, height 0.1s ease, background 0.1s ease;
+}
+
+.cursor-ring.hover {
+  width: 60px;
+  height: 60px;
+  background: rgba(250, 204, 21, 0.1);
+  border-color: rgba(250, 204, 21, 0.5);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* ==========================================================================
+   14. NAVBAR SCROLLED
+   ========================================================================== */
+#site-header.navbar-scrolled {
+  padding: 8px 24px;
+}
+#site-header.navbar-scrolled .nav-pill {
+  background: rgba(2, 6, 23, 0.8);
+  border-bottom: 2px solid var(--clr-gold);
+}
+
+/* ==========================================================================
+   15. MICRO-INTERACTIONS (CARDS & BUTTONS)
+   ========================================================================== */
+/* Hover Card Effect */
+.hover-card {
+  transition: transform 0.4s var(--ease-spring);
+  overflow: hidden;
+  position: relative;
+}
+.hover-card img {
+  transition: transform 0.6s var(--ease-spring);
+}
+.hover-card .hover-action-btn {
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: bottom 0.4s var(--ease-spring), opacity 0.4s ease;
+}
+.hover-card:hover {
+  transform: translateY(-10px);
+}
+.hover-card:hover img {
+  transform: scale(1.05);
+}
+.hover-card:hover .hover-action-btn {
+  bottom: 20px;
+  opacity: 1;
+}
+
+/* Button Shine Sweep Once */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-20deg);
+  z-index: 1;
+}
+.btn-shine:hover::after {
+  animation: shine-sweep 0.6s ease-out forwards;
+}
+@keyframes shine-sweep {
+  100% { left: 200%; }
+}
+
+/* Staggered Reveal (Waterfall) */
+.stagger-item:nth-child(1) { animation-delay: 0.1s; }
+.stagger-item:nth-child(2) { animation-delay: 0.2s; }
+.stagger-item:nth-child(3) { animation-delay: 0.3s; }
+.stagger-item:nth-child(4) { animation-delay: 0.4s; }
+.stagger-item:nth-child(5) { animation-delay: 0.5s; }
+.stagger-item:nth-child(6) { animation-delay: 0.6s; }
+
+/* ==========================================================================
+   16. TACTICAL CANVAS
+   ========================================================================== */
+#tactical-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: -1; /* Bottom-most */
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   17. MULTI-LEVEL DROPDOWN MENU
+   ========================================================================== */
+.nav-item-dropdown {
+  position: relative;
+}
+
+.dropdown-lvl-1 {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: rgba(12, 16, 30, 0.95);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-md);
+  padding: 10px 0;
+  min-width: 200px;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+  z-index: 1000;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  margin: 0;
+}
+
+.nav-item-dropdown:hover > .dropdown-lvl-1 {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-lvl-1 li {
+  position: relative;
+  width: 100%;
+}
+
+.dropdown-lvl-1 > li > a,
+.dropdown-lvl-2 > li > a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px !important;
+  color: var(--clr-text-hi) !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease !important;
+  white-space: nowrap;
+  width: 100%;
+  border-radius: 0;
+}
+
+.dropdown-lvl-1 > li > a:hover,
+.dropdown-lvl-2 > li > a:hover {
+  background: rgba(250, 204, 21, 0.1);
+  color: var(--clr-gold) !important;
+  padding-left: 26px !important;
+}
+
+/* Submenu Level 2 */
+.has-submenu > .dropdown-lvl-2 {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background: rgba(12, 16, 30, 0.95);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-md);
+  padding: 10px 0;
+  min-width: 200px;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-10px);
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+  z-index: 1001;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  margin: 0 0 0 4px;
+}
+
+.has-submenu:hover > .dropdown-lvl-2 {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}

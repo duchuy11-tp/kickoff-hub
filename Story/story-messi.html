@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB — Lionel Messi: Vũ Điệu Cuối Cùng. Hành trình từ cậu bé mang án tử suy giảm hormone đến ngai vàng của vị vua sở hữu 8 Quả Bóng Vàng lịch sử.">
+  <title>Lionel Messi — Vũ Điệu Cuối Cùng | KICKOFF HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../Shared/global.css">
+  <link rel="stylesheet" href="story.css">
+
+  <style>
+    /* Messi Theme — Blue & Gold */
+    :root {
+      --story-accent: #FBBF24;
+      --story-accent-glow: rgba(251, 191, 36, 0.3);
+      --story-blue: #1a3a6b;
+    }
+
+    .slide-title-hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+    }
+    .slide-title-hero__particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+      pointer-events: none;
+    }
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) scale(1); opacity: 0; }
+    }
+    .slide-title-hero__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .slide-title-hero__eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: rgba(251,191,36,0.6);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .slide-title-hero__name {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 0.9;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .slide-title-hero__subtitle {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.2rem, 4vw, 2.5rem);
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      color: #FBBF24;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .slide-title-hero__desc {
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.5);
+      max-width: 580px;
+      margin: 0 auto 40px;
+      line-height: 1.9;
+    }
+    .scroll-cue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.5;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-cue span { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: #FBBF24; }
+    .scroll-cue-line { width: 1px; height: 50px; background: linear-gradient(to bottom, #FBBF24, transparent); }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    .story-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: #000;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0;
+    }
+    .story-section + .story-section { border-top: 1px solid rgba(251,191,36,0.1); }
+    .section-label-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(251,191,36,0.7);
+      border: 1px solid rgba(251,191,36,0.3);
+      padding: 4px 14px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .section-ch-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-headline {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .section-headline .gold { color: #FBBF24; }
+    .story-body-text {
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      line-height: 2;
+    }
+    .story-body-text li {
+      list-style: none;
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .story-body-text li::before { content: '—'; position: absolute; left: 0; color: #FBBF24; }
+    .story-img-frame { position: relative; }
+    .story-img-frame img {
+      width: 100%; height: 500px;
+      object-fit: cover;
+      filter: brightness(0.85) saturate(0.8);
+      border: 1px solid rgba(251,191,36,0.2);
+    }
+    .story-img-frame::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(251,191,36,0.12);
+      pointer-events: none;
+    }
+
+    /* Napkin visual */
+    .napkin-card {
+      background: rgba(251,191,36,0.05);
+      border: 1px solid rgba(251,191,36,0.2);
+      border-radius: 4px;
+      padding: 32px;
+      position: relative;
+    }
+    .napkin-card::before {
+      content: '📄';
+      font-size: 2rem;
+      position: absolute;
+      top: -16px;
+      left: 24px;
+    }
+
+    .blockquote-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      border-top: 1px solid rgba(251,191,36,0.1);
+      padding: 80px 24px;
+    }
+    .big-quote { max-width: 860px; text-align: center; }
+    .big-quote__text {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.5;
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .big-quote__author { font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase; color: #FBBF24; margin-bottom: 20px; }
+    .big-quote__note { font-size: 0.9rem; font-style: italic; color: rgba(251,191,36,0.5); max-width: 600px; margin: 0 auto; line-height: 1.8; }
+
+    .stat-highlight {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(6rem, 18vw, 14rem);
+      font-weight: 700;
+      color: #FBBF24;
+      line-height: 1;
+      text-shadow: 0 0 80px rgba(251,191,36,0.3);
+    }
+    .stat-highlight-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      display: block;
+      margin-top: -8px;
+      margin-bottom: 24px;
+    }
+
+    .triad-section {
+      min-height: 100vh;
+      background: #000;
+      border-top: 1px solid rgba(251,191,36,0.1);
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+    }
+    .triad-tile {
+      background: rgba(251,191,36,0.04);
+      border: 1px solid rgba(251,191,36,0.15);
+      padding: 40px 32px;
+      text-align: center;
+      height: 100%;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .triad-tile:hover { border-color: rgba(251,191,36,0.4); background: rgba(251,191,36,0.07); }
+    .triad-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+    .triad-title { font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.1em; color: #FBBF24; text-transform: uppercase; margin-bottom: 16px; }
+    .triad-body { font-size: 0.9rem; font-weight: 300; color: rgba(255,255,255,0.6); line-height: 1.9; }
+
+    .closing-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      border-top: 1px solid rgba(251,191,36,0.1);
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .closing-quote { font-family: 'Oswald', sans-serif; font-size: clamp(1.5rem, 4vw, 3rem); font-weight: 700; color: #fff; line-height: 1.3; max-width: 800px; margin: 0 auto 24px; text-transform: uppercase; }
+    .closing-author { font-size: 1rem; letter-spacing: 0.3em; color: #FBBF24; text-transform: uppercase; margin-bottom: 48px; }
+    .btn-shop-gold { display: inline-flex; align-items: center; gap: 12px; padding: 16px 40px; font-family: 'Oswald', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #FBBF24; border: 1px solid rgba(251,191,36,0.5); text-decoration: none; transition: all 0.3s; }
+    .btn-shop-gold:hover { background: rgba(251,191,36,0.1); border-color: #FBBF24; color: #fff; }
+    .btn-back-gold { display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.15); text-decoration: none; transition: all 0.3s; margin-right: 16px; }
+    .btn-back-gold:hover { border-color: rgba(251,191,36,0.5); color: #FBBF24; }
+    .reveal { opacity: 0; transform: translateY(40px); }
+  </style>
+</head>
+<body style="background:#000; color:#fff;">
+
+  <div id="header-placeholder"></div>
+
+  <!-- ====================================================
+       SLIDE 1: MỞ MÀN — LIONEL MESSI
+       ==================================================== -->
+  <section class="slide-title-hero" id="slide-1">
+    <!-- Particles -->
+    <div class="slide-title-hero__particles" id="particlesContainer"></div>
+
+    <div class="slide-title-hero__content">
+      <span class="slide-title-hero__eyebrow reveal">KICKOFF HUB — CÂU CHUYỆN HUYỀN THOẠI</span>
+      <h1 class="slide-title-hero__name reveal reveal-delay-1">LIONEL<br>MESSI</h1>
+      <p class="slide-title-hero__subtitle reveal reveal-delay-2">VŨ ĐIỆU CUỐI CÙNG</p>
+      <p class="slide-title-hero__desc reveal reveal-delay-3">
+        Hành trình từ cậu bé mang án tử suy giảm hormone đến ngai vàng của vị vua sở hữu 8 Quả Bóng Vàng lịch sử.
+      </p>
+      <div class="scroll-cue reveal reveal-delay-3">
+        <span>Cuộn xuống</span>
+        <div class="scroll-cue-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 2: NGHỊCH CẢNH TUỔI THƠ
+       ==================================================== -->
+  <section class="story-section" id="slide-2">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 order-lg-2">
+          <div class="story-img-frame reveal">
+            <img src="/Story/img/messi1.jpg"
+                 alt="Messi tuổi thơ Rosario"
+                 onerror="this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=900&fit=crop&q=85'">
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <span class="section-ch-num reveal">Chương 01</span>
+          <span class="section-label-tag reveal">The Defect</span>
+          <h2 class="section-headline reveal reveal-delay-1">NGHỊCH CẢNH<br><span class="gold">TUỔI THƠ</span></h2>
+          <div class="story-body-text reveal reveal-delay-2">
+            <p>Năm 11 tuổi, một bản án nghiệt ngã ập xuống cuộc đời Messi khi anh bị chẩn đoán mắc chứng <em>thiếu hụt hormone tăng trưởng (GHD)</em>. Nếu không có thuốc, chiều cao của cậu bé sẽ mãi mãi dừng lại ở con số 1m40.</p>
+            <ul style="margin-top: 16px; padding: 0;">
+              <li>Mỗi đêm, một mình cậu bé phải tự tay cắm mũi kim tiêm thuốc vào đôi chân rớm máu để tiếp tục nuôi hy vọng được chơi bóng.</li>
+              <li>Chi phí điều trị lên tới <span style="color:#FBBF24">$1,500/tháng</span> — một số tiền quá khổng lồ, vượt xa khỏi khả năng chi trả của gia đình tầng lớp lao động tại Argentina.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 3: BẢN HỢP ĐỒNG TRÊN KHĂN GIẤY
+       ==================================================== -->
+  <section class="story-section" id="slide-3" style="border-top: 1px solid rgba(251,191,36,0.1);">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="napkin-card reveal">
+            <p style="font-family: 'Oswald', sans-serif; font-size: 1.1rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px;">Bản Hợp Đồng Lịch Sử — Năm 2000</p>
+            <p style="font-size: 1.4rem; color: #FBBF24; font-family: 'Oswald', sans-serif; line-height: 1.4;">"Tôi, Charly Rexach, cam kết ký hợp đồng với Lionel Messi theo điều kiện đã thống nhất..."</p>
+            <p style="margin-top: 20px; color: rgba(255,255,255,0.5); font-style: italic; font-size: 0.9rem;">— Bản hợp đồng viết vội trên khăn giấy nhà hàng, Barcelona 2000</p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <span class="section-ch-num reveal">Chương 02</span>
+          <span class="section-label-tag reveal">The Napkin Agreement</span>
+          <h2 class="section-headline reveal reveal-delay-1">BẢN HỢP ĐỒNG<br><span class="gold">TRÊN KHĂN GIẤY</span></h2>
+          <div class="story-body-text reveal reveal-delay-2">
+            <p>Chứng kiến tài năng thiên bẩm vượt lên trên thể xác yếu ớt của Messi, Giám đốc thể thao của Barcelona — Charly Rexach — đã có một quyết định điên rồ: Ký một bản hợp đồng cam kết ngay trên một chiếc khăn giấy tại nhà hàng vì không thể chờ đợi thêm một giây nào nữa.</p>
+            <p style="margin-top: 16px;">Barcelona gánh toàn bộ chi phí y tế. Đổi lại, thế giới được chứng kiến một <em>"La Pulga"</em> vĩ đại vượt qua nghịch cảnh để vươn tới chiều cao 1m69 và bước vào thế giới bóng đá chuyên nghiệp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 4: KỶ NGUYÊN VÀNG — STATS
+       ==================================================== -->
+  <section class="story-section" id="slide-4" style="border-top: 1px solid rgba(251,191,36,0.1);">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 text-center text-lg-start">
+          <span class="stat-highlight reveal">8</span>
+          <span class="stat-highlight-label reveal">Quả Bóng Vàng (Ballon d'Or) — Kỷ Lục Lịch Sử</span>
+        </div>
+        <div class="col-lg-7">
+          <span class="section-ch-num reveal">Chương 03</span>
+          <span class="section-label-tag reveal">The GOAT Reign</span>
+          <h2 class="section-headline reveal reveal-delay-1">KỶ NGUYÊN VÀNG<br><span class="gold">VỊ VUA TUYỆT ĐỐI</span></h2>
+          <div class="story-body-text reveal reveal-delay-2">
+            <p>Không còn là cậu bé ốm yếu ngày nào, Messi biến sân cỏ thành sàn diễn của những phép thuật. Với đôi chân ma thuật làm đảo điên mọi hàng phòng ngự, anh trở thành cầu thủ duy nhất trong lịch sử bóng đá thế giới giành được <span style="color:#FBBF24; font-weight:600">8 Quả Bóng Vàng</span> — một đỉnh cao vô tiền khoáng hậu, đặt dấu chấm hết cho mọi cuộc tranh luận về <strong style="color:#FBBF24">G.O.A.T</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 5: TỐ CHẤT CỦA MỘT THIÊN TÀI — TRIAD
+       ==================================================== -->
+  <section class="triad-section" id="slide-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-ch-num reveal" style="text-align:center;">Chương 04 — The Magician</span>
+        <h2 class="section-headline reveal reveal-delay-1" style="margin-top: 12px;">TỐ CHẤT CỦA<br><span class="gold">MỘT THIÊN TÀI</span></h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="triad-tile reveal">
+            <span class="triad-icon">👁️</span>
+            <h3 class="triad-title">Tầm Nhìn Thiên Nhãn</h3>
+            <p class="triad-body">Khả năng đọc trận đấu trước tất cả mọi người, kiến tạo những đường bóng "xuyên không" mà các camera truyền hình cũng không thể hình dung ra.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="triad-tile reveal reveal-delay-1">
+            <span class="triad-icon">⚡</span>
+            <h3 class="triad-title">Kỹ Thuật Đính Bóng</h3>
+            <p class="triad-body">Trái bóng như một phần cơ thể, dính chặt vào chân giúp anh vượt qua 4-5 hậu vệ đối phương chỉ trong một không gian chật hẹp bằng những cú lắc hông tối giản.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="triad-tile reveal reveal-delay-2">
+            <span class="triad-icon">🤝</span>
+            <h3 class="triad-title">Sự Khiêm Nhường Vĩ Đại</h3>
+            <p class="triad-body">Dù đứng trên đỉnh thế giới, anh luôn giữ sự trầm lặng, giản dị và đặt tập thể, đồng đội lên trên mọi hào quang cá nhân.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 6: VŨ ĐIỆU CUỐI CÙNG TẠI WORLD CUP 2026
+       ==================================================== -->
+  <section class="story-section" id="slide-6" style="border-top: 1px solid rgba(251,191,36,0.1);">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 order-lg-2">
+          <div class="story-img-frame reveal">
+            <img src="/Story/img/messi2.jpg"
+                 alt="Messi World Cup 2026"
+                 onerror="this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=900&fit=crop&q=85'">
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <span class="section-ch-num reveal">Chương 05 — The Last Dance</span>
+          <span class="section-label-tag reveal" style="margin-top: 8px;">GIẤC MƠ TRÊN ĐẤT BẮC MỸ</span>
+          <h2 class="section-headline reveal reveal-delay-1" style="margin-top: 16px;">VŨ ĐIỆU CUỐI CÙNG<br><span class="gold">TẠI WORLD CUP 2026</span></h2>
+          <div class="story-body-text reveal reveal-delay-2">
+            <p>Sau khi đã hoàn thành tâm nguyện lớn nhất cuộc đời là nâng cao chiếc Cúp Vàng thế giới vào năm 2022, người đàn ông 39 tuổi ấy bước vào kỳ World Cup thứ 6 với một tâm thế hoàn toàn khác: <strong style="color:#FBBF24">Tâm thế của một vị vua đi tận hưởng những bước chạy cuối cùng.</strong></p>
+            <p style="margin-top: 16px;">Không còn áp lực đè nặng, mỗi phút giây của Messi trên thảm cỏ Bắc Mỹ giờ đây chính là lời chào tạm biệt huy hoàng — là món quà cuối cùng mà định mệnh ban tặng cho những tín đồ của túc cầu giáo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 7: KẾT MÀN
+       ==================================================== -->
+  <section class="closing-section" id="slide-7">
+    <div>
+      <p class="closing-quote reveal">
+        "Tôi đã phải chiến đấu để đạt được ước mơ của mình,<br>và bạn cũng nên như vậy."
+      </p>
+      <p class="closing-author reveal reveal-delay-1">— Lionel Messi</p>
+      <div class="reveal reveal-delay-2">
+        <a href="story-index.html" class="btn-back-gold">← Câu chuyện khác</a>
+        <a href="../Shop/shop.html" class="btn-shop-gold">Khám phá áo đấu số 10 →</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../Shared/global.js"></script>
+  <script>
+    // Generate particles (blue & gold)
+    const container = document.getElementById('particlesContainer');
+    if (container) {
+      const colors = ['rgba(251,191,36,0.6)', 'rgba(30,80,160,0.6)', 'rgba(255,255,255,0.4)'];
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 6 + 2;
+        p.style.cssText = `
+          width: ${size}px; height: ${size}px;
+          left: ${Math.random() * 100}%;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          animation-duration: ${Math.random() * 8 + 6}s;
+          animation-delay: ${Math.random() * 8}s;
+        `;
+        container.appendChild(p);
+      }
+    }
+  </script>
+
+  <!-- GSAP & Lenis Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.36/dist/lenis.min.js"></script>
+  <script src="story-detail.js"></script>
+</body>
+</html>

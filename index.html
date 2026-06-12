@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB — Kỷ nguyên mới của bóng đá vương quyền. FIFA World Cup 2026 — Mỹ, Canada, Mexico.">
+  <title>KICKOFF HUB — FIFA World Cup 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap & FontAwesome for header/footer layout and icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Shared Global CSS -->
+  <link rel="stylesheet" href="Shared/global.css">
+
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: auto; /* Lenis handles scroll */
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: #0a0e1a; /* Fallback khi canvas chưa khởi tạo xong */
+      color: #f0f4ff;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: #facc15;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(250,204,21,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease;
+    }
+
+    /* ============================================================
+       TEXT MASK REVEAL SETUP
+    ============================================================ */
+    .text-mask {
+      overflow: hidden;
+      display: block;
+    }
+
+    /* ============================================================
+       SECTION 1 — HERO
+    ============================================================ */
+    .section-hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: brightness(0.45) saturate(0.7);
+    }
+
+    /* Placeholder when no video */
+    .hero-bg-placeholder {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(250,204,21,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(59,130,246,0.06) 0%, transparent 50%);
+      /* Không có màu nền đặc — canvas từ global.js vẽ nền #0a0e1a bên dưới */
+      z-index: 0;
+    }
+
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(2,6,23,0.6) 70%, #020617 100%);
+      z-index: 1;
+    }
+
+    /* Grid lines decoration */
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(250,204,21,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(250,204,21,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at center, black 30%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 900px;
+    }
+
+    .intro-text {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      color: rgba(250,204,21,0.7);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .main-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3.5rem, 12vw, 10rem);
+      font-weight: 700;
+      line-height: 0.9;
+      color: #facc15;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+      text-shadow: 0 0 80px rgba(250,204,21,0.3);
+    }
+
+    .sub-title {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      font-weight: 300;
+      color: rgba(240,244,255,0.7);
+      line-height: 1.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.6;
+    }
+    .scroll-indicator span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(250,204,21,0.7);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(250,204,21,0.8), transparent);
+      animation: scrollLineAnim 1.5s ease-in-out infinite;
+    }
+    @keyframes scrollLineAnim {
+      0%, 100% { transform: scaleY(1); opacity: 0.6; }
+      50% { transform: scaleY(0.5); opacity: 1; }
+    }
+
+    /* Hero Mute Button */
+    .mute-btn {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      z-index: 10;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      color: rgba(250, 204, 21, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+    .mute-btn:hover {
+      background: rgba(2, 6, 23, 0.9);
+      border-color: #facc15;
+      color: #facc15;
+      transform: scale(1.1);
+    }
+    .mute-btn.unmuted {
+      color: #00FF66;
+      border-color: rgba(0, 255, 102, 0.4);
+    }
+
+    /* ============================================================
+       SECTION 2 — THÁNH ĐỊA
+    ============================================================ */
+    .section-sanctuary {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .img-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .parallax-img {
+      width: 100%;
+      height: 120%;
+      object-fit: cover;
+      transform-origin: center;
+      filter: brightness(0.3) saturate(0.6);
+      will-change: transform;
+      top: -10%;
+      position: relative;
+    }
+
+    .sanctuary-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(2,6,23,0.85) 0%, rgba(2,6,23,0.4) 60%, transparent 100%),
+        linear-gradient(to top, #020617 0%, transparent 40%);
+      z-index: 1;
+    }
+
+    .sanctuary-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      padding: 0 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .sanctuary-text-col { max-width: 540px; }
+
+    .section-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(250,204,21,0.6);
+      margin-bottom: 20px;
+    }
+
+    .section-headline {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 700;
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: #f0f4ff;
+      margin-bottom: 32px;
+    }
+
+    .story-text {
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(240,244,255,0.65);
+      line-height: 2;
+      border-left: 2px solid rgba(250,204,21,0.4);
+      padding-left: 20px;
+    }
+
+    /* Stadium number stats */
+    .stadium-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding-left: 40px;
+      border-left: 1px solid rgba(250,204,21,0.15);
+    }
+
+    .stat-item { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 700;
+      color: #facc15;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,244,255,0.4);
+    }
+
+    /* ============================================================
+       SECTION 3 — VINH QUANG
+    ============================================================ */
+    .section-glory {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 120px 40px;
+    }
+
+    /* Ambient glow */
+    .glory-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(250,204,21,0.05) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .glory-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1200px;
+      padding: 0 40px;
+    }
+
+    .giant-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(4rem, 12vw, 11rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      color: #f0f4ff;
+      display: block;
+      will-change: transform;
+      -webkit-text-stroke: 0px transparent;
+    }
+
+    .giant-text.text-2 {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(240,244,255,0.3);
+      padding-left: clamp(20px, 5vw, 100px);
+    }
+
+    .giant-text.text-3.highlight {
+      color: #facc15;
+      text-shadow:
+        0 0 40px rgba(250,204,21,0),
+        0 0 80px rgba(250,204,21,0);
+      transition: text-shadow 0.5s ease;
+      padding-left: clamp(10px, 3vw, 60px);
+    }
+
+    .giant-text.text-3.highlight.is-glowing {
+      text-shadow:
+        0 0 40px rgba(250,204,21,0.4),
+        0 0 80px rgba(250,204,21,0.2),
+        0 0 120px rgba(250,204,21,0.1);
+    }
+
+    .divider-line {
+      width: 80px;
+      height: 1px;
+      background: rgba(250,204,21,0.4);
+      margin: 60px 0;
+    }
+
+    .inspire-text {
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(240,244,255,0.5);
+      line-height: 2;
+      max-width: 680px;
+    }
+
+    /* ============================================================
+       SECTION 4 — CỔNG VÀO CỬA HÀNG
+    ============================================================ */
+    .section-gate {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .gate-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 50% 40%, rgba(250,204,21,0.07) 0%, transparent 70%);
+      /* Không nền đặc — canvas vẽ bên dưới */
+    }
+
+    /* Trophy glow element */
+    .trophy-glow-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px;
+      height: 400px;
+      z-index: 0;
+    }
+    .trophy-glow-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(250,204,21,0.08);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: ringPulse 3s ease-in-out infinite;
+    }
+    .trophy-glow-ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
+    .trophy-glow-ring:nth-child(2) { width: 300px; height: 300px; animation-delay: 0.5s; }
+    .trophy-glow-ring:nth-child(3) { width: 400px; height: 400px; animation-delay: 1s; }
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+    }
+
+    .trophy-svg-wrap {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -55%);
+      z-index: 1;
+      animation: trophyFloat 4s ease-in-out infinite;
+    }
+    @keyframes trophyFloat {
+      0%, 100% { transform: translate(-50%, -55%); }
+      50% { transform: translate(-50%, -58%); }
+    }
+
+    .gate-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 760px;
+    }
+
+    .gate-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(250,204,21,0.6);
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .gate-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: #f0f4ff;
+      line-height: 1;
+      margin-bottom: 28px;
+    }
+
+    .cta-text {
+      font-size: clamp(0.85rem, 1.5vw, 0.98rem);
+      font-weight: 300;
+      color: rgba(240,244,255,0.55);
+      line-height: 1.9;
+      margin-bottom: 48px;
+    }
+
+    /* Premium CTA Button */
+    .btn-premium {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 48px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #facc15;
+      border: 1px solid rgba(250,204,21,0.5);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .btn-premium::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(250,204,21,0.06);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .btn-premium:hover::before {
+      transform: scaleX(1);
+    }
+
+    .btn-premium:hover {
+      border-color: rgba(250,204,21,0.9);
+      box-shadow: 0 0 30px rgba(250,204,21,0.15), inset 0 0 30px rgba(250,204,21,0.03);
+      color: #fff8d6;
+    }
+
+    /* Shine sweep effect */
+    .btn-shine::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 30%,
+        rgba(250,204,21,0.3) 50%,
+        transparent 70%
+      );
+      transform: skewX(-15deg);
+      transition: none;
+    }
+
+    .btn-shine:hover::after {
+      left: 150%;
+      transition: left 0.6s ease;
+    }
+
+    .btn-arrow {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+    .btn-premium:hover .btn-arrow {
+      transform: translateX(5px);
+    }
+
+    /* ============================================================
+       PAGE TRANSITION OVERLAY
+    ============================================================ */
+    .page-transition-overlay {
+      position: fixed;
+      inset: 0;
+      background: #020617;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    .page-transition-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ============================================================
+       FOOTER SPACING
+    ============================================================ */
+    #footer-placeholder {
+      position: relative;
+      z-index: 2;
+    }
+    /* ============================================================
+       COUNTDOWN TIMER
+    ============================================================ */
+    .glory-countdown {
+      display: flex;
+      gap: 20px;
+      margin-top: 40px;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .glory-cd-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(250,204,21,0.2);
+      padding: 16px 24px;
+      border-radius: 8px;
+      min-width: 100px;
+    }
+    .glory-cd-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #facc15;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .glory-cd-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,244,255,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Page transition overlay -->
+  <div class="page-transition-overlay" id="pageTransition"></div>
+
+  <div id="header-placeholder"></div>
+
+  <!-- ================================================================
+       PHÂN CẢNH 1: KHỞI NGUỒN
+  ================================================================ -->
+  <section class="section-hero" id="hero">
+
+    <!-- Background video – thay src bằng đường dẫn video của bạn -->
+    <div class="hero-bg-placeholder" aria-hidden="true"></div>
+    <video
+      id="heroVideo"
+      class="hero-video"
+      autoplay loop muted playsinline
+      src="video/banner2.mp4"
+      aria-hidden="true"
+      onerror="this.style.display='none'"
+    ></video>
+
+    <!-- Nút bật/tắt âm thanh -->
+    <button id="heroMuteBtn" class="mute-btn" aria-label="Bật âm thanh">
+      <i id="heroMuteIcon" class="fas fa-volume-mute"></i>
+    </button>
+
+    <div class="hero-noise" aria-hidden="true"></div>
+    <div class="hero-grid-lines" aria-hidden="true"></div>
+    <div class="banner-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <span class="text-mask">
+        <p class="intro-text">KICKOFF HUB PRESENTS</p>
+      </span>
+      <span class="text-mask">
+        <h1 class="main-title">FIFA WORLD<br>CUP 2026</h1>
+      </span>
+      <span class="text-mask">
+        <p class="sub-title">Kỷ nguyên mới của bóng đá vương quyền. Lần đầu tiên trong lịch sử, 48 quốc gia tranh tài trên 3 đại cường quốc vĩ đại nhất Bắc Mỹ: Mỹ — Canada — Mexico.</p>
+      </span>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>Cuộn xuống</span>
+      <div class="scroll-line"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ================================================================
+       PHÂN CẢNH 2: THÁNH ĐỊA
+  ================================================================ -->
+  <section class="section-sanctuary" id="sanctuary">
+
+    <div class="img-container">
+      <!-- Thay src bằng ảnh sân vận động của bạn -->
+      <img
+        class="parallax-img"
+        src="img/background.jpg"
+        alt="Sân vận động World Cup 2026"
+        loading="eager"
+      >
+    </div>
+
+    <div class="sanctuary-overlay" aria-hidden="true"></div>
+
+    <div class="sanctuary-content">
+      <div class="sanctuary-text-col">
+        <span class="text-mask">
+          <span class="section-label">— Thánh Địa Điện Ảnh</span>
+        </span>
+        <span class="text-mask">
+          <h2 class="section-headline">NHỮNG<br>THÁNH ĐỊA<br>ĐIỆN ẢNH</h2>
+        </span>
+        <span class="text-mask">
+          <p class="story-text">"16 thành phố. 16 chảo lửa rực cháy. Từ ánh đèn linh thiêng của Azteca huyền thoại cho đến những kiến trúc kiêu hãnh của nước Mỹ. Đây không chỉ là nơi tổ chức các trận đấu — đây là những đấu trường La Mã thời hiện đại, nơi một đường chuyền có thể định đoạt số phận và viết lại lịch sử của cả một dân tộc."</p>
+        </span>
+      </div>
+
+      <div class="stadium-stats">
+        <div class="stat-item">
+          <span class="stat-num">48</span>
+          <span class="stat-label">Quốc gia tham dự</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">16</span>
+          <span class="stat-label">Sân vận động thánh địa</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">104</span>
+          <span class="stat-label">Trận đấu lịch sử</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Quốc gia đăng cai</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ================================================================
+       PHÂN CẢNH 3: VINH QUANG VÀ NƯỚC MẮT
+  ================================================================ -->
+  <section class="section-glory" id="glory">
+
+    <div class="glory-glow" aria-hidden="true"></div>
+
+    <div class="glory-inner">
+      <span class="text-mask">
+        <h1 class="giant-text text-1">48 QUỐC GIA.</h1>
+      </span>
+      <span class="text-mask">
+        <h1 class="giant-text text-2">1 TRÁI BANH.</h1>
+      </span>
+      <span class="text-mask">
+        <h1 class="giant-text text-3 highlight" id="highlightText">MỘT HUYỀN THOẠI DUY NHẤT.</h1>
+      </span>
+
+      <div class="divider-line"></div>
+
+      <span class="text-mask">
+        <p class="inspire-text">"Không có chỗ cho sự rụt rè hay nhân nhượng. Hoặc là chiến đấu kiêu hãnh để khắc tên mình vào đền thờ của những vị thần bóng đá, hoặc là chấp nhận trở thành một chương ký ức bị lãng quên trong dòng chảy thời gian. Đồng hồ đang đếm ngược tới trận chung kết lịch sử."</p>
+      </span>
+
+      <div class="glory-countdown" id="glory-countdown">
+        <div class="glory-cd-unit">
+          <span class="glory-cd-num" id="glory-days">00</span>
+          <span class="glory-cd-label">Ngày</span>
+        </div>
+        <div class="glory-cd-unit">
+          <span class="glory-cd-num" id="glory-hours">00</span>
+          <span class="glory-cd-label">Giờ</span>
+        </div>
+        <div class="glory-cd-unit">
+          <span class="glory-cd-num" id="glory-mins">00</span>
+          <span class="glory-cd-label">Phút</span>
+        </div>
+        <div class="glory-cd-unit">
+          <span class="glory-cd-num" id="glory-secs">00</span>
+          <span class="glory-cd-label">Giây</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ================================================================
+       PHÂN CẢNH 4: LỐI VÀO CỬA HÀNG
+  ================================================================ -->
+  <section class="section-gate" id="gate">
+
+    <div class="gate-bg" aria-hidden="true"></div>
+
+    <!-- Vòng sáng và trophy -->
+    <div class="trophy-glow-wrap" aria-hidden="true">
+      <div class="trophy-glow-ring"></div>
+      <div class="trophy-glow-ring"></div>
+      <div class="trophy-glow-ring"></div>
+    </div>
+
+    <div class="trophy-svg-wrap" aria-hidden="true">
+      <svg width="120" height="160" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 24px rgba(250,204,21,0.5)) drop-shadow(0 0 60px rgba(250,204,21,0.2));">
+        <!-- Trophy cup body -->
+        <path d="M30 20 Q30 70 60 80 Q90 70 90 20 Z" fill="rgba(250,204,21,0.15)" stroke="#facc15" stroke-width="1.5"/>
+        <!-- Trophy handles -->
+        <path d="M30 30 Q15 35 18 55 Q20 65 30 62" stroke="#facc15" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <path d="M90 30 Q105 35 102 55 Q100 65 90 62" stroke="#facc15" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <!-- Trophy stem -->
+        <rect x="52" y="80" width="16" height="40" fill="rgba(250,204,21,0.2)" stroke="#facc15" stroke-width="1"/>
+        <!-- Trophy base -->
+        <rect x="35" y="120" width="50" height="8" rx="2" fill="rgba(250,204,21,0.3)" stroke="#facc15" stroke-width="1"/>
+        <rect x="28" y="128" width="64" height="6" rx="2" fill="rgba(250,204,21,0.2)" stroke="#facc15" stroke-width="1"/>
+        <!-- Star on cup -->
+        <path d="M60 35 L62 41 L68 41 L63 45 L65 51 L60 47 L55 51 L57 45 L52 41 L58 41 Z" fill="#facc15" opacity="0.8"/>
+        <!-- Inner glow lines -->
+        <path d="M45 40 Q60 55 75 40" stroke="rgba(250,204,21,0.3)" stroke-width="1" fill="none"/>
+        <path d="M42 50 Q60 65 78 50" stroke="rgba(250,204,21,0.2)" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="gate-content">
+      <span class="text-mask">
+        <span class="gate-label">— World Cup Store</span>
+      </span>
+      <span class="text-mask">
+        <h2 class="gate-title">KHOÁC LÊN MÌNH<br>NIỀM TỰ HÀO</h2>
+      </span>
+      <span class="text-mask">
+        <p class="cta-text">"Sẵn sàng hòa mình vào từng nhịp đập, từng tiếng reo hò của ngày hội bóng đá lớn nhất hành tinh. Sở hữu ngay những bộ trang phục thi đấu đỉnh cao, những quả bóng và phụ kiện chính hãng đẳng cấp nhất từ các siêu cường bóng đá thế giới tại KICKOFF HUB."</p>
+      </span>
+      <a href="Shop/shop.html" class="btn-premium btn-shine" id="shopCta">
+        KHÁM PHÁ CỬA HÀNG
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+
+  </section>
+
+
+  <div id="footer-placeholder"></div>
+
+
+  <!-- ================================================================
+       SCRIPTS
+  ================================================================ -->
+
+  <!-- jQuery (bắt buộc cho global.js / canvas) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Global JS (canvas + header/footer inject) -->
+  <script src="Shared/global.js"></script>
+
+  <script>
+    /* ============================================================
+       1. NATIVE SCROLL SETUP
+    ============================================================ */
+    // Đã gỡ bỏ hoàn toàn thư viện cuộn mượt (Lenis) theo yêu cầu
+    gsap.ticker.lagSmoothing(0);
+
+
+    /* ============================================================
+       1.5 VIDEO MUTE TOGGLE
+    ============================================================ */
+    const heroVideo = document.getElementById('heroVideo');
+    const heroMuteBtn = document.getElementById('heroMuteBtn');
+    const heroMuteIcon = document.getElementById('heroMuteIcon');
+
+    if (heroVideo && heroMuteBtn) {
+      heroMuteBtn.addEventListener('click', function() {
+        if (heroVideo.muted) {
+          heroVideo.muted = false;
+          heroMuteIcon.classList.remove('fa-volume-mute');
+          heroMuteIcon.classList.add('fa-volume-up');
+          heroMuteBtn.classList.add('unmuted');
+          heroMuteBtn.setAttribute('aria-label', 'Tắt âm thanh');
+        } else {
+          heroVideo.muted = true;
+          heroMuteIcon.classList.remove('fa-volume-up');
+          heroMuteIcon.classList.add('fa-volume-mute');
+          heroMuteBtn.classList.remove('unmuted');
+          heroMuteBtn.setAttribute('aria-label', 'Bật âm thanh');
+        }
+      });
+    }
+
+    /* ============================================================
+       2. CUSTOM CURSOR
+    ============================================================ */
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+
+    if (cursor && cursorRing) {
+      let mouseX = 0, mouseY = 0;
+      let ringX = 0, ringY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        gsap.to(cursor, { x: mouseX, y: mouseY, duration: 0.1, ease: 'none' });
+      });
+
+      function animateCursorRing() {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+        gsap.set(cursorRing, { x: ringX, y: ringY });
+        requestAnimationFrame(animateCursorRing);
+      }
+      animateCursorRing();
+
+      document.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          gsap.to(cursor, { scale: 3, duration: 0.3 });
+          gsap.to(cursorRing, { scale: 0.5, opacity: 0.3, duration: 0.3 });
+        });
+        el.addEventListener('mouseleave', () => {
+          gsap.to(cursor, { scale: 1, duration: 0.3 });
+          gsap.to(cursorRing, { scale: 1, opacity: 1, duration: 0.3 });
+        });
+      });
+    }
+
+
+    /* ============================================================
+       3. PHÂN CẢNH 1 — HERO TEXT REVEAL (load animation)
+    ============================================================ */
+    const heroTextMasks = document.querySelectorAll('#hero .text-mask');
+    const heroChildren = [];
+
+    heroTextMasks.forEach(mask => {
+      const child = mask.firstElementChild;
+      if (child) {
+        gsap.set(child, { y: '110%' });
+        heroChildren.push(child);
+      }
+    });
+
+    // Page intro timeline
+    const heroTl = gsap.timeline({ delay: 0.3 });
+
+    heroChildren.forEach((child, i) => {
+      heroTl.to(child, {
+        y: '0%',
+        duration: 1.5,
+        ease: 'power4.out',
+      }, i * 0.18);
+    });
+
+
+    /* ============================================================
+       4. PHÂN CẢNH 2 — PARALLAX IMAGE ON SCROLL
+    ============================================================ */
+    gsap.registerPlugin(ScrollTrigger);
+
+    const parallaxImg = document.querySelector('.parallax-img');
+    if (parallaxImg) {
+      gsap.fromTo(parallaxImg,
+        { scale: 1.2, y: 0 },
+        {
+          scale: 1,
+          y: -60,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#sanctuary',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          }
+        }
+      );
+    }
+
+    // Sanctuary text reveal on scroll
+    document.querySelectorAll('#sanctuary .text-mask').forEach((mask, i) => {
+      const child = mask.firstElementChild;
+      if (!child) return;
+      gsap.set(child, { y: '100%', opacity: 0 });
+      gsap.to(child, {
+        y: '0%',
+        opacity: 1,
+        duration: 1.2,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: mask,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        },
+        delay: i * 0.15,
+      });
+    });
+
+    // Stat numbers count up — dùng proxy object đúng cách
+    document.querySelectorAll('.stat-num').forEach(el => {
+      const target = parseInt(el.textContent);
+      el.textContent = '0';
+      const proxy = { val: 0 };
+      gsap.to(proxy, {
+        val: target,
+        duration: 2,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        },
+        onUpdate: function() {
+          el.textContent = Math.round(proxy.val);
+        }
+      });
+    });
+
+
+    /* ============================================================
+       5. PHÂN CẢNH 3 — GIANT TEXT STAGGER PARALLAX
+    ============================================================ */
+    const text1 = document.querySelector('.giant-text.text-1');
+    const text2 = document.querySelector('.giant-text.text-2');
+    const text3 = document.querySelector('.giant-text.text-3');
+    const highlightText = document.getElementById('highlightText');
+
+    if (text1 && text2 && text3) {
+      gsap.set([text1, text2, text3], { y: 120, opacity: 0 });
+
+      // Text 1 — fast
+      gsap.to(text1, {
+        y: 0, opacity: 1,
+        duration: 1.4,
+        ease: 'power4.out',
+        scrollTrigger: {
+          trigger: '#glory',
+          start: 'top 80%',
+          toggleActions: 'play none none none',
+        }
+      });
+
+      // Text 2 — slower (parallax lag feel)
+      gsap.to(text2, {
+        y: 0, opacity: 1,
+        duration: 1.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#glory',
+          start: 'top 75%',
+          toggleActions: 'play none none none',
+        },
+        delay: 0.2,
+      });
+
+      // Text 3 highlight — slowest
+      gsap.to(text3, {
+        y: 0, opacity: 1,
+        duration: 2.2,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '#glory',
+          start: 'top 70%',
+          toggleActions: 'play none none none',
+        },
+        delay: 0.4,
+      });
+    }
+
+    // Glow effect when highlight text reaches center of viewport
+    if (highlightText) {
+      ScrollTrigger.create({
+        trigger: highlightText,
+        start: 'top 60%',
+        end: 'bottom 40%',
+        onEnter: () => highlightText.classList.add('is-glowing'),
+        onLeave: () => highlightText.classList.remove('is-glowing'),
+        onEnterBack: () => highlightText.classList.add('is-glowing'),
+        onLeaveBack: () => highlightText.classList.remove('is-glowing'),
+      });
+    }
+
+    // Inspire text reveal
+    const inspireTextMask = document.querySelector('.inspire-text')?.closest('.text-mask');
+    if (inspireTextMask) {
+      const child = inspireTextMask.firstElementChild;
+      gsap.set(child, { y: '80%', opacity: 0 });
+      gsap.to(child, {
+        y: '0%', opacity: 1,
+        duration: 1.4, ease: 'power3.out',
+        scrollTrigger: {
+          trigger: inspireTextMask,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        }
+      });
+    }
+
+    // Divider line draw
+    const dividerLine = document.querySelector('.divider-line');
+    if (dividerLine) {
+      gsap.from(dividerLine, {
+        scaleX: 0,
+        transformOrigin: 'left',
+        duration: 1.2,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: dividerLine,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        }
+      });
+    }
+
+
+    /* ============================================================
+       6. PHÂN CẢNH 4 — GATE TEXT REVEAL + CTA BUTTON
+    ============================================================ */
+    document.querySelectorAll('#gate .text-mask').forEach((mask, i) => {
+      const child = mask.firstElementChild;
+      if (!child) return;
+      gsap.set(child, { y: '100%', opacity: 0 });
+      gsap.to(child, {
+        y: '0%', opacity: 1,
+        duration: 1.2, ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#gate',
+          start: 'top 75%',
+          toggleActions: 'play none none none',
+        },
+        delay: i * 0.18,
+      });
+    });
+
+    // CTA button fade in
+    const shopCta = document.getElementById('shopCta');
+    if (shopCta) {
+      gsap.set(shopCta, { opacity: 0, y: 30 });
+      gsap.to(shopCta, {
+        opacity: 1, y: 0,
+        duration: 1, ease: 'power3.out',
+        scrollTrigger: {
+          trigger: shopCta,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        },
+        delay: 0.6,
+      });
+
+      // Click transition to shop
+      shopCta.addEventListener('click', (e) => {
+        e.preventDefault();
+        const overlay = document.getElementById('pageTransition');
+        overlay.classList.add('active');
+        document.body.style.transform = 'scale(0.98)';
+        document.body.style.transition = 'transform 0.5s ease';
+        setTimeout(() => {
+          window.location.href = shopCta.getAttribute('href');
+        }, 550);
+      });
+    }
+
+
+    /* ============================================================
+       7. HERO PARALLAX ON SCROLL
+    ============================================================ */
+    const heroBg = document.querySelector('.hero-video, .hero-bg-placeholder');
+    if (heroBg) {
+      gsap.to(heroBg, {
+        y: 80,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        }
+      });
+    }
+
+
+    /* ============================================================
+       8. COUNTDOWN TIMER
+    ============================================================ */
+    function initCountdown() {
+      // Đặt ngày mục tiêu là trận chung kết (19/07/2026) vì ngày khai mạc đã qua
+      const targetDate = new Date('2026-07-19T00:00:00').getTime();
+      const daysEl = document.getElementById('glory-days');
+      const hoursEl = document.getElementById('glory-hours');
+      const minsEl = document.getElementById('glory-mins');
+      const secsEl = document.getElementById('glory-secs');
+
+      if (!daysEl) return;
+
+      function update() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance < 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minsEl.textContent = '00';
+          secsEl.textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+        daysEl.textContent = days.toString().padStart(2, '0');
+        hoursEl.textContent = hours.toString().padStart(2, '0');
+        minsEl.textContent = mins.toString().padStart(2, '0');
+        secsEl.textContent = secs.toString().padStart(2, '0');
+      }
+
+      update();
+      setInterval(update, 1000);
+
+      // Animate countdown appearance
+      gsap.to('#glory-countdown', {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#glory-countdown',
+          start: 'top 90%',
+          toggleActions: 'play none none none',
+        }
+      });
+    }
+
+    initCountdown();
+
+  </script>
+
+</body>
+</html>

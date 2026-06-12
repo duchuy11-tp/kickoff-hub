@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB — Chi tiết sản phẩm World Cup 2026.">
+  <title>Chi Tiết Sản Phẩm — KICKOFF HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../Shared/global.css">
+  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="product-detail.css">
+</head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <!-- Page Hero / Subpage Banner -->
+<section class="subpage-banner">
+
+    <img src="img/BÌA.jpg"
+         alt="Banner"
+         style="
+         position:absolute;
+         top:0;
+         left:0;
+         width:100%;
+         height:100%;
+         object-fit:cover;
+         z-index:0;">
+
+
+    <!-- Ảnh nền banner -->
+    <div class="subpage-banner-overlay"></div>
+
+    <div class="subpage-banner-content container">
+        <span class="banner-tag">SHOP</span>
+
+        <h1 class="subpage-banner-title">
+            TRANG PHỤC &<br>
+            <span>GIÀY BÓNG ĐÁ</span>
+        </h1>
+
+        <p class="banner-desc">
+            Sản phẩm chính hãng – Chất lượng đỉnh cao
+        </p>
+    </div>
+
+    <!-- 4 ô thông tin phía dưới -->
+    <div class="banner-features">
+        <div class="feature-item">
+            <i class="bi bi-patch-check"></i>
+            <div>
+                <h4>CHÍNH HÃNG 100%</h4>
+                <p>Cam kết sản phẩm chính hãng</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="bi bi-arrow-repeat"></i>
+            <div>
+                <h4>ĐỔI TRẢ DỄ DÀNG</h4>
+                <p>Đổi trả trong vòng 7 ngày</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="bi bi-truck"></i>
+            <div>
+                <h4>GIAO HÀNG TOÀN QUỐC</h4>
+                <p>Freeship đơn từ 500.000đ</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="bi bi-shield-check"></i>
+            <div>
+                <h4>THANH TOÁN AN TOÀN</h4>
+                <p>Nhiều hình thức thanh toán</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+  <!-- Product Detail Section -->
+  <section class="section-pad-sm product-detail-section">
+    <div class="container">
+      
+      <!-- Nút quay lại -->
+      <a href="shop.html" class="btn-back-shop mb-4 d-inline-block">
+        <i class="fas fa-arrow-left me-2"></i> Trở về cửa hàng
+      </a>
+
+      <div class="row g-5">
+        
+        <!-- Left Column: Product Image -->
+        <div class="col-md-6">
+          <div class="product-gallery">
+            <div class="main-image-wrap">
+              <img src="img/ÁO BÓNG ĐÁ ARGENTINA WC2026.png" alt="ÁO BÓNG ĐÁ ARGENTINA WC2026" class="main-image" id="productMainImg">
+            </div>
+            <!-- Thumbnails (Optional, có thể thêm sau) -->
+          </div>
+        </div>
+
+        <!-- Right Column: Product Info & Actions -->
+        <div class="col-md-6">
+          <div class="product-info-wrap">
+            <span class="product-cat-label mb-2 d-inline-block">Áo Đấu</span>
+            <h1 class="product-detail-name">ÁO BÓNG ĐÁ ARGENTINA WC2026</h1>
+            
+            <div class="product-price-wrap mb-4">
+              <span class="product-detail-price">2.500.000 ₫</span>
+            </div>
+
+            <!-- Size Selection -->
+            <div class="product-options mb-4">
+              <h4 class="option-title">Chọn Size:</h4>
+              <div class="size-selector">
+                <input type="radio" class="btn-check" name="size-options" id="size-s" value="S" autocomplete="off" checked>
+                <label class="btn btn-outline-gold size-btn" for="size-s">S</label>
+
+                <input type="radio" class="btn-check" name="size-options" id="size-m" value="M" autocomplete="off">
+                <label class="btn btn-outline-gold size-btn" for="size-m">M</label>
+
+                <input type="radio" class="btn-check" name="size-options" id="size-l" value="L" autocomplete="off">
+                <label class="btn btn-outline-gold size-btn" for="size-l">L</label>
+
+                <input type="radio" class="btn-check" name="size-options" id="size-xl" value="XL" autocomplete="off">
+                <label class="btn btn-outline-gold size-btn" for="size-xl">XL</label>
+              </div>
+            </div>
+
+            <!-- Quantity Selection -->
+            <div class="product-options mb-4">
+              <h4 class="option-title">Số Lượng:</h4>
+              <div class="quantity-selector">
+                <button type="button" class="qty-btn qty-minus" id="qtyMinus"><i class="fas fa-minus"></i></button>
+                <input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="99">
+                <button type="button" class="qty-btn qty-plus" id="qtyPlus"><i class="fas fa-plus"></i></button>
+              </div>
+            </div>
+
+            <!-- Add to Cart Button -->
+            <button class="btn-add-cart-large w-100 mb-4" id="btnDetailAddCart"
+                    data-id="jersey-arg-home"
+                    data-name="ÁO BÓNG ĐÁ ARGENTINA WC2026"
+                    data-price="2500000"
+                    data-img="img/ÁO BÓNG ĐÁ ARGENTINA WC2026.png"
+                    data-category="jersey">
+              THÊM VÀO GIỎ HÀNG
+            </button>
+
+            <!-- Product Description -->
+            <div class="product-description mt-5">
+<h3 class="desc-title">Thông tin chi tiết</h3>
+
+<div class="desc-content">
+
+  <p>
+    <strong>Áo bóng đá Argentina WC2026 sân nhà – Niềm kiêu hãnh của La Albiceleste</strong>
+  </p>
+
+  <p>
+    Áo bóng đá Argentina WC2026 sân nhà chính hãng là biểu tượng của tinh thần chiến đấu và niềm tự hào dân tộc.
+    Thiết kế trắng – xanh truyền thống kết hợp công nghệ hiện đại từ adidas mang đến trải nghiệm thi đấu đỉnh cao và phong cách đậm chất nhà vô địch thế giới.
+  </p>
+
+  <h5>BẢNG SIZE THAM KHẢO</h5>
+
+  <ul>
+    <li><strong>SIZE S (UK):</strong> Ngang 48cm – Dài 72cm</li>
+    <li><strong>SIZE M (UK):</strong> Ngang 53cm – Dài 75cm</li>
+    <li><strong>SIZE L (UK):</strong> Ngang 57cm – Dài 77cm</li>
+    <li><strong>SIZE XL (UK):</strong> Ngang 62cm – Dài 79cm</li>
+  </ul>
+
+  <h5>Thông số sản phẩm</h5>
+
+  <ul>
+    <li>
+      <strong>Phiên bản:</strong>
+      Player – thiết kế ôm dáng, mang lại cảm giác chuyên nghiệp như các tuyển thủ Argentina.
+    </li>
+
+    <li>
+      <strong>Chất liệu:</strong>
+      100% polyester tái chế, nhẹ, thoáng khí và thân thiện với môi trường.
+    </li>
+
+    <li>
+      <strong>Công nghệ:</strong>
+      CLIMACOOL+ hỗ trợ kiểm soát độ ẩm, giữ cơ thể luôn khô ráo trong mọi trận đấu.
+    </li>
+
+    <li>
+      <strong>Thiết kế:</strong>
+      Tông màu White – Icey Blue – Light Blue đặc trưng, tái hiện tinh thần và những chiến thắng huy hoàng của La Albiceleste.
+    </li>
+  </ul>
+
+  <h5>Chi tiết nổi bật</h5>
+
+  <ul>
+    <li>Logo adidas và huy hiệu đội tuyển Argentina được ép nhiệt tỉ mỉ.</li>
+    <li>Nhãn chính hãng ép nhiệt ở cổ áo giúp tăng độ bền và sự thoải mái khi mặc.</li>
+    <li><strong>Màu sản phẩm:</strong> White / Icey Blue / Light Blue</li>
+  </ul>
+
+</div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../Shared/global.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

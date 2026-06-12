@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Product Detail Styles
+   ========================================================================== */
+
+.product-detail-section {
+  background: var(--clr-bg-deep);
+  min-height: 60vh;
+}
+
+.btn-back-shop {
+  color: var(--clr-text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color var(--transition-fast);
+}
+
+.btn-back-shop:hover {
+  color: var(--clr-gold);
+}
+
+/* Image Gallery */
+.product-gallery {
+  position: sticky;
+  top: 100px;
+}
+
+.main-image-wrap {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: var(--clr-bg-surface);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.main-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Product Info */
+.product-info-wrap {
+  padding: 10px 0;
+}
+
+.product-detail-name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--clr-white);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.product-detail-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--clr-gold);
+  font-weight: 700;
+}
+
+/* Options */
+.option-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--clr-text-muted);
+  margin-bottom: 12px;
+}
+
+/* Size Selector */
+.size-selector {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.size-btn {
+  width: 60px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border-color: rgba(250, 204, 21, 0.4);
+  color: var(--clr-white);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.btn-check:checked + .size-btn {
+  background-color: var(--clr-gold);
+  border-color: var(--clr-gold);
+  color: var(--clr-bg-deep);
+  box-shadow: 0 0 15px rgba(250, 204, 21, 0.3);
+}
+
+.size-btn:hover {
+  background-color: rgba(250, 204, 21, 0.1);
+  border-color: var(--clr-gold);
+  color: var(--clr-gold);
+}
+
+/* Quantity Selector */
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  width: fit-content;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.qty-btn {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: none;
+  color: var(--clr-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.qty-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--clr-gold);
+}
+
+.qty-input {
+  width: 60px;
+  height: 48px;
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--glass-border);
+  border-right: 1px solid var(--glass-border);
+  color: var(--clr-white);
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  appearance: textfield; /* ẩn mủi tên mặc định */
+}
+
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.qty-input:focus {
+  outline: none;
+}
+
+/* Add to cart large */
+.btn-add-cart-large {
+  padding: 16px 32px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--clr-bg-deep);
+  background: var(--clr-gold);
+  border: none;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-add-cart-large:hover {
+  background: #facc15; /* Sáng hơn chút */
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(250, 204, 21, 0.3);
+}
+
+.btn-add-cart-large:active {
+  transform: translateY(0);
+}
+
+/* Description */
+.desc-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--clr-gold);
+  border-bottom: 2px solid var(--clr-gold);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.desc-content {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--clr-text-muted);
+}
+
+.desc-content ul {
+  padding-left: 20px;
+  margin-top: 12px;
+}
+
+.desc-content li {
+  margin-bottom: 8px;
+}

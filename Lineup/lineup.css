@@ -1,0 +1,618 @@
+/* ==========================================================================
+   KICKOFF HUB — Lineup Module Styles
+   Module: /Lineup/lineup.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SUBPAGE BANNER OVERRIDE — thêm subtitle
+   -------------------------------------------------------------------------- */
+.subpage-banner-subtitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  color: var(--clr-gold);
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   2. MAIN LAYOUT
+   -------------------------------------------------------------------------- */
+.lineup-main {
+  background: var(--clr-bg-deep);
+  min-height: 70vh;
+  padding-bottom: 5rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. TEAM SELECTOR BAR
+   -------------------------------------------------------------------------- */
+.team-selector {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.team-selector-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--clr-text-faint);
+  margin-bottom: 20px;
+}
+
+.team-selector-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Mỗi nút đội tuyển */
+.team-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-width: 76px;
+  position: relative;
+  overflow: hidden;
+  color: var(--clr-text-muted);
+  font-family: var(--font-body);
+}
+
+.team-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(250, 204, 21, 0.06));
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.team-btn:hover::before { opacity: 1; }
+
+.team-btn:hover {
+  border-color: var(--glass-border-hover);
+  color: var(--clr-white);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(250, 204, 21, 0.15);
+}
+
+.team-btn.active {
+  background: rgba(250, 204, 21, 0.12);
+  border-color: var(--clr-gold);
+  color: var(--clr-gold);
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.25);
+  transform: translateY(-3px);
+}
+
+.team-btn-flag {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.team-btn-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.team-btn-formation {
+  font-size: 0.65rem;
+  color: var(--clr-text-faint);
+  font-style: italic;
+}
+
+.team-btn.active .team-btn-formation {
+  color: rgba(250, 204, 21, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   4. MAIN LAYOUT: Pitch + Squad List (2 Cột)
+   -------------------------------------------------------------------------- */
+.lineup-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .lineup-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. PITCH WRAPPER
+   -------------------------------------------------------------------------- */
+.pitch-wrap {
+  position: relative;
+}
+
+/* Header: Formation Badge + Tên đội */
+.pitch-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.pitch-formation-badge {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--clr-gold);
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  padding: 4px 16px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.1em;
+}
+
+.pitch-team-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--clr-white);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* --------------------------------------------------------------------------
+   6. THE PITCH (CSS-DRAWN FOOTBALL FIELD)
+   -------------------------------------------------------------------------- */
+.pitch {
+  width: 100%;
+  /* Tỷ lệ sân bóng tiêu chuẩn là 105m x 68m → ~1.54:1 → padding-top 65% */
+  padding-top: 65%;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* Nền sân: gradient mô phỏng cỏ đậm nhạt xen kẽ */
+.pitch-field {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #1a6b2a,
+      #1a6b2a 8.33%,   /* ~1/12 pitch height = 1 sọc */
+      #1e7d30 8.33%,
+      #1e7d30 16.67%
+    );
+  border: 3px solid rgba(255, 255, 255, 0.6);
+}
+
+/* ===== CÁC ĐƯỜNG KẺ SÂN BÓNG ===== */
+.pitch-line {
+  position: absolute;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+/* Vạch giữa sân — ngang */
+.pitch-center-line {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px solid rgba(255, 255, 255, 0.55);
+  border-bottom: none;
+  border-left: none;
+  border-right: none;
+  background: transparent;
+}
+
+/* Vòng tròn giữa sân */
+.pitch-center-circle {
+  width: 20%;
+  padding-top: 20%;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+}
+
+/* Chấm giữa */
+.pitch-center-dot {
+  width: 1.5%;
+  padding-top: 1.5%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  border: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ===== VÒNG CẤM TRÊN (phía đội tấn công) ===== */
+.pitch-penalty-top {
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 20%;
+  border-top: none;
+  border-radius: 0;
+}
+
+.pitch-goal-top {
+  top: 0;
+  left: 37%;
+  right: 37%;
+  height: 7%;
+  border-top: none;
+}
+
+/* Cung penalty top — dùng clip-path để cắt nửa circle lộ ra */
+.pitch-penalty-arc-top {
+  width: 14%;
+  padding-top: 14%;
+  border-radius: 50%;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+  clip-path: inset(50% 0 0 0); /* Chỉ hiện nửa dưới của circle */
+}
+
+/* ===== VÒNG CẤM DƯỚI ===== */
+.pitch-penalty-bottom {
+  bottom: 0;
+  left: 22%;
+  right: 22%;
+  height: 20%;
+  border-bottom: none;
+  border-radius: 0;
+}
+
+.pitch-goal-bottom {
+  bottom: 0;
+  left: 37%;
+  right: 37%;
+  height: 7%;
+  border-bottom: none;
+}
+
+.pitch-penalty-arc-bottom {
+  width: 14%;
+  padding-top: 14%;
+  border-radius: 50%;
+  bottom: 20%;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+  clip-path: inset(0 0 50% 0); /* Chỉ hiện nửa trên của circle */
+}
+
+/* --------------------------------------------------------------------------
+   7. PLAYERS LAYER — Lớp chứa 11 cầu thủ
+   -------------------------------------------------------------------------- */
+.players-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. PLAYER DOT — Mỗi cầu thủ trên sân
+   -------------------------------------------------------------------------- */
+.player-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 10;
+  /* Transition mượt khi sân được vẽ lại */
+  transition: transform 300ms var(--ease-spring);
+}
+
+.player-dot:hover {
+  z-index: 20;
+}
+
+/* Hình tròn cầu thủ */
+.player-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  border: 2.5px solid rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #08091a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(250, 204, 21, 0);
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+/* Thủ môn có màu khác biệt */
+.player-dot.goalkeeper .player-circle {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+/* Hiệu ứng hover: vòng sáng nổi ra */
+.player-dot:hover .player-circle {
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.7),
+    0 0 0 5px rgba(250, 204, 21, 0.45);
+  transform: scale(1.25);
+}
+
+.player-dot.goalkeeper:hover .player-circle {
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.7),
+    0 0 0 5px rgba(34, 197, 94, 0.45);
+}
+
+/* Tên cầu thủ phía dưới dot */
+.player-name-label {
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow:
+    0 1px 4px rgba(0,0,0,0.9),
+    0 0 8px rgba(0,0,0,0.8);
+  white-space: nowrap;
+  max-width: 80px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(0,0,0,0.5);
+  padding: 1px 5px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   9. PLAYER TOOLTIP (Glassmorphism Card)
+   -------------------------------------------------------------------------- */
+.player-tooltip {
+  position: absolute;
+  z-index: 100;
+  width: 230px;
+  background: rgba(8, 9, 26, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  pointer-events: none;   /* Không bắt sự kiện chuột để hover mượt */
+  opacity: 0;
+  transform: scale(0.92) translateY(4px);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+  display: none;          /* Hidden by default; JS sẽ dùng .show() */
+}
+
+.player-tooltip.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  display: block;
+}
+
+/* Header tooltip: Số áo + Tên */
+.tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tooltip-number {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--clr-gold);
+  line-height: 1;
+  min-width: 36px;
+  text-align: center;
+}
+
+.tooltip-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-white);
+  line-height: 1.2;
+}
+
+.tooltip-club {
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+  margin-top: 3px;
+  font-style: italic;
+}
+
+.tooltip-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(250, 204, 21, 0.4), transparent);
+  margin-bottom: 12px;
+}
+
+/* Grid thống kê 3 cột */
+.tooltip-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.tooltip-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.tooltip-stat i {
+  color: var(--clr-gold);
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.tt-label {
+  font-size: 0.6rem;
+  color: var(--clr-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tt-value {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--clr-white);
+}
+
+/* --------------------------------------------------------------------------
+   10. SQUAD LIST PANEL (Cột phải)
+   -------------------------------------------------------------------------- */
+.lineup-list-wrap {
+  background: var(--clr-bg-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  /* Sticky theo sân */
+  position: sticky;
+  top: 90px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+/* Scrollbar đẹp */
+.lineup-list-wrap::-webkit-scrollbar { width: 4px; }
+.lineup-list-wrap::-webkit-scrollbar-track { background: transparent; }
+.lineup-list-wrap::-webkit-scrollbar-thumb {
+  background: rgba(250, 204, 21, 0.3);
+  border-radius: 2px;
+}
+
+.lineup-list-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.lineup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Mỗi hàng cầu thủ trong danh sách */
+.squad-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.squad-row:hover,
+.squad-row.highlighted {
+  background: rgba(250, 204, 21, 0.07);
+  border-color: rgba(250, 204, 21, 0.25);
+}
+
+.squad-row-number {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-gold);
+  min-width: 28px;
+  text-align: center;
+}
+
+.squad-row-info {
+  flex: 1;
+}
+
+.squad-row-name {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--clr-white);
+  line-height: 1.2;
+}
+
+.squad-row-pos {
+  font-size: 0.72rem;
+  color: var(--clr-text-faint);
+  margin-top: 2px;
+  letter-spacing: 0.05em;
+}
+
+.squad-row-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 204, 21, 0.1);
+  color: var(--clr-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(250, 204, 21, 0.2);
+}
+
+.squad-row-badge.gk { background: rgba(34, 197, 94, 0.1); color: #4ade80; border-color: rgba(34,197,94,0.2); }
+.squad-row-badge.def { background: rgba(59, 130, 246, 0.1); color: #60a5fa; border-color: rgba(59,130,246,0.2); }
+.squad-row-badge.mid { background: rgba(168, 85, 247, 0.1); color: #c084fc; border-color: rgba(168,85,247,0.2); }
+.squad-row-badge.att { background: rgba(250, 204, 21, 0.1); color: var(--clr-gold); border-color: rgba(250,204,21,0.2); }
+
+/* --------------------------------------------------------------------------
+   11. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .team-btn { min-width: 64px; padding: 10px 10px; }
+  .team-btn-flag { font-size: 1.6rem; }
+  .pitch-team-name { font-size: 1.2rem; }
+  .player-circle { width: 28px; height: 28px; font-size: 0.6rem; }
+  .player-name-label { font-size: 0.5rem; max-width: 60px; }
+  .player-tooltip { width: 190px; }
+  .lineup-list-wrap { position: static; max-height: none; }
+}
+
+@media (max-width: 480px) {
+  .team-selector-grid { gap: 8px; }
+  .team-btn { min-width: 54px; padding: 8px 8px; }
+  .player-circle { width: 22px; height: 22px; font-size: 0.55rem; }
+  .player-name-label { font-size: 0.44rem; }
+}

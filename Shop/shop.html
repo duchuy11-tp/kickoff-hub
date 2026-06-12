@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB Store — Mua áo đấu, phụ kiện World Cup 2026 chính hãng.">
+  <title>Cửa Hàng — KICKOFF HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../Shared/global.css?v=8">
+  <link rel="stylesheet" href="shop2.css?v=8">
+</head>
+<body>
+
+  <!-- Canvas nền chiến thuật — JS sẽ vẽ vào đây -->
+  <canvas id="tactical-canvas"></canvas>
+
+  <div id="header-placeholder"></div>
+
+  <!-- ====================================================
+       HERO BANNER
+       ==================================================== -->
+  <section class="sh-banner page-hero-pad section-pad-sm">
+    <div class="sh-banner__content container">
+      <div class="reveal">
+        <span class="eyebrow-tag"> KICKOFF HUB STORE</span>
+        <h1 class="sh-banner__title">TRANG PHỤC &<br><span>GIÀY BÓNG ĐÁ</span></h1>
+        <p class="sh-banner__desc">
+           Theo dõi hành trình mua sắm tuyệt vời nhất cho World Cup 2026.<br>
+           Cập nhật các sản phẩm chính hãng, chất lượng đỉnh cao và mới nhất.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       TOOLBAR: FILTER + SORT
+       ==================================================== -->
+  <div class="sh-toolbar">
+    <div class="container">
+      <div class="sh-toolbar__inner">
+        <div class="sh-search">
+          <i class="bi bi-search sh-search__icon"></i>
+          <input type="text" id="shopSearch" class="sh-search__input" placeholder="Tìm tên sản phẩm...">
+        </div>
+
+        <div class="sh-filters" role="group" aria-label="Lọc danh mục">
+          <button class="sh-pill active" data-filter="all" id="shop-filter-all">Tất cả</button>
+          <button class="sh-pill" data-filter="jersey" id="shop-filter-jersey">👕 Áo Đấu</button>
+          <button class="sh-pill" data-filter="accessory" id="shop-filter-accessory">🎽 Phụ Kiện</button>
+          <button class="sh-pill" data-filter="ball" id="shop-filter-ball">⚽ Bóng</button>
+        </div>
+
+        <div class="sh-sort">
+          <label for="shopSort" class="sh-sort__label">Sắp xếp:</label>
+          <select id="shopSort" class="sh-sort__select">
+            <option value="default">Mặc định</option>
+            <option value="price-asc">Giá: Thấp → Cao</option>
+            <option value="price-desc">Giá: Cao → Thấp</option>
+            <option value="name-asc">Tên: A → Z</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       PRODUCTS GRID
+       ==================================================== -->
+  <section class="sh-products" aria-label="Danh sách sản phẩm">
+    <div class="container">
+      <p class="sh-count">Đang hiển thị <strong id="shopVisibleCount">8</strong> sản phẩm</p>
+
+      <div class="sh-grid" id="productsGrid">
+
+        <!-- Product 1 -->
+        <div class="sh-card" data-category="jersey" data-price="2500000" data-name="ÁO BÓNG ĐÁ ARGENTINA WC2026 SÂN NHÀ CHÍNH HÃNG">
+          <a href="product-detail.html" class="sh-card__link" aria-label="Xem chi tiết">
+            <div class="sh-card__img-wrap">
+              <img src="img/ÁO BÓNG ĐÁ ARGENTINA WC2026.png" alt="Áo Argentina WC2026" loading="lazy" class="sh-card__img">
+              <span class="sh-card__badge sh-card__badge--hot">🔥 Bán Chạy</span>
+              <button class="sh-card__quick"
+                data-id="jersey-arg-home"
+                data-name="ÁO BÓNG ĐÁ ARGENTINA WC2026 SÂN NHÀ CHÍNH HÃNG"
+                data-price="2500000"
+                data-img="img/ÁO BÓNG ĐÁ ARGENTINA WC2026.png"
+                data-category="jersey"
+                aria-label="Mua nhanh">⚡ Mua Nhanh</button>
+            </div>
+            <div class="sh-card__info">
+              <span class="sh-card__cat">Áo Đấu</span>
+              <h3 class="sh-card__name">ÁO BÓNG ĐÁ ARGENTINA WC2026 SÂN NHÀ CHÍNH HÃNG</h3>
+              <div class="sh-card__bottom">
+                <span class="sh-card__price">2.500.000 ₫</span>
+                <button class="sh-card__cart"
+                  data-id="jersey-arg-home"
+                  data-name="ÁO BÓNG ĐÁ ARGENTINA WC2026 SÂN NHÀ CHÍNH HÃNG"
+                  data-price="2500000"
+                  data-img="img/ÁO BÓNG ĐÁ ARGENTINA WC2026.png"
+                  data-category="jersey"
+                  aria-label="Thêm vào giỏ">+ Giỏ</button>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="sh-card" data-category="jersey" data-price="2400000" data-name="ÁO NAMESET RONALDO 7 BỒ ĐÀO NHA SÂN KHÁCH 2026">
+          <a href="product-detail-1.html" class="sh-card__link" aria-label="Xem chi tiết">
+            <div class="sh-card__img-wrap">
+              <img src="img/ÁO NAMESET RONALDO 7 AUTHENTIC BỒ ĐÀO NHA SÂN KHÁCH 2026.jpg" alt="Áo Bồ Đào Nha sân khách 2026" loading="lazy" class="sh-card__img">
+              <button class="sh-card__quick"
+                data-id="jersey-por-away"
+                data-name="ÁO NAMESET RONALDO 7 BỒ ĐÀO NHA SÂN KHÁCH 2026"
+                data-price="2400000"
+                data-img="img/ÁO NAMESET RONALDO 7 AUTHENTIC BỒ ĐÀO NHA SÂN KHÁCH 2026.jpg"
+                data-category="jersey"
+                aria-label="Mua nhanh">⚡ Mua Nhanh</button>
+            </div>
+            <div class="sh-card__info">
+              <span class="sh-card__cat">Áo Đấu</span>
+              <h3 class="sh-card__name">ÁO NAMESET RONALDO 7 BỒ ĐÀO NHA SÂN KHÁCH 2026</h3>
+              <div class="sh-card__bottom">
+                <span class="sh-card__price">2.400.000 ₫</span>
+                <button class="sh-card__cart"
+                  data-id="jersey-por-away"
+                  data-name="ÁO NAMESET RONALDO 7 BỒ ĐÀO NHA SÂN KHÁCH 2026"
+                  data-price="2400000"
+                  data-img="img/ÁO NAMESET RONALDO 7 AUTHENTIC BỒ ĐÀO NHA SÂN KHÁCH 2026.jpg"
+                  data-category="jersey"
+                  aria-label="Thêm vào giỏ">+ Giỏ</button>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="sh-card" data-category="jersey" data-price="2600000" data-name="ÁO BÓNG ĐÁ BRAZIL SÂN NHÀ WC2026 CHÍNH HÃNG">
+          <a href="product-detail-2.html" class="sh-card__link" aria-label="Xem chi tiết">
+            <div class="sh-card__img-wrap">
+              <img src="img/ÁO BÓNG ĐÁ BRAZIL SÂN NHÀ WC2026 CHÍNH HÃNG.jpg" alt="Áo Brazil sân nhà 2026" loading="lazy" class="sh-card__img">
+              <button class="sh-card__quick"
+                data-id="jersey-bra-home"
+                data-name="ÁO BÓNG ĐÁ BRAZIL SÂN NHÀ WC2026 CHÍNH HÃNG"
+                data-price="2600000"
+                data-img="img/ÁO BÓNG ĐÁ BRAZIL SÂN NHÀ WC2026 CHÍNH HÃNG.jpg"
+                data-category="jersey"
+                aria-label="Mua nhanh">⚡ Mua Nhanh</button>
+            </div>
+            <div class="sh-card__info">
+              <span class="sh-card__cat">Áo Đấu</span>
+              <h3 class="sh-card__name">ÁO BÓNG ĐÁ BRAZIL SÂN NHÀ WC2026 CHÍNH HÃNG</h3>
+              <div class="sh-card__bottom">
+                <span class="sh-card__price">2.600.000 ₫</span>
+                <button class="sh-card__cart"
+                  data-id="jersey-bra-home"
+                  data-name="ÁO BÓNG ĐÁ BRAZIL SÂN NHÀ WC2026 CHÍNH HÃNG"
+                  data-price="2600000"
+                  data-img="img/ÁO BÓNG ĐÁ BRAZIL SÂN NHÀ WC2026 CHÍNH HÃNG.jpg"
+                  data-category="jersey"
+                  aria-label="Thêm vào giỏ">+ Giỏ</button>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="sh-card" data-category="jersey" data-price="2550000" data-name="ÁO BÓNG ĐÁ TUYỂN PHÁP WC2026 SÂN KHÁCH PLAYER CHÍNH HÃNG">
+          <a href="product-detail-3.html" class="sh-card__link" aria-label="Xem chi tiết">
+            <div class="sh-card__img-wrap">
+              <img src="img/ÁO BÓNG ĐÁ TUYỂN PHÁP WC2026 SÂN KHÁCH PLAYER CHÍNH HÃNG.jpg" alt="Áo Pháp sân khách 2026" loading="lazy" class="sh-card__img">
+              <button class="sh-card__quick"
+                data-id="jersey-fra-away"
+                data-name="ÁO BÓNG ĐÁ TUYỂN PHÁP WC2026 SÂN KHÁCH PLAYER CHÍNH HÃNG"
+                data-price="2550000"
+                data-img="img/ÁO BÓNG ĐÁ TUYỂN PHÁP WC2026 SÂN KHÁCH PLAYER CHÍNH HÃNG.jpg"
+                data-category="jersey"
+                aria-label="Mua nhanh">⚡ Mua Nhanh</button>
+            </div>
+            <div class="sh-card__info">
+              <span class="sh-card__cat">Áo Đấu</span>
+              <h3 class="sh-card__name">ÁO BÓNG ĐÁ TUYỂN PHÁP WC2026 SÂN KHÁCH PLAYER CHÍNH HÃNG</h3>
+              <div class="sh-card__bottom">
+                <span class="sh-card__price">2.550.000 ₫</span>
+                <button class="sh-card__cart"
+                  data-id="jersey-fra-away"
+                  data-name="ÁO BÓNG ĐÁ TUYỂN PHÁP WC2026 SÂN KHÁCH PLAYER CHÍNH HÃNG"
+                  data-price="2550000"
+                  data-img="img/ÁO BÓNG ĐÁ TUYỂN PHÁP WC2026 SÂN KHÁCH PLAYER CHÍNH HÃNG.jpg"
+                  data-category="jersey"
+                  aria-label="Thêm vào giỏ">+ Giỏ</button>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="sh-card" data-category="ball" data-price="3500000" data-name="QUẢ BÓNG TRIONDA PRO FIFA WORLD CUP 26™ JD8021-5">
+          <a href="product-detail-4.html" class="sh-card__link" aria-label="Xem chi tiết">
+            <div class="sh-card__img-wrap">
+              <img src="img/Quả Bóng Trionda Pro FIFA World Cup 26™ JD8021-5.webp" alt="Bóng chính thức WC 2026" loading="lazy" class="sh-card__img">
+              <span class="sh-card__badge sh-card__badge--new">✨ Mới Nhất</span>
+              <button class="sh-card__quick"
+                data-id="ball-wc26"
+                data-name="QUẢ BÓNG TRIONDA PRO FIFA WORLD CUP 26™ JD8021-5"
+                data-price="3500000"
+                data-img="img/Quả Bóng Trionda Pro FIFA World Cup 26™ JD8021-5.webp"
+                data-category="ball"
+                aria-label="Mua nhanh">⚡ Mua Nhanh</button>
+            </div>
+            <div class="sh-card__info">
+              <span class="sh-card__cat">Bóng</span>
+              <h3 class="sh-card__name">QUẢ BÓNG TRIONDA PRO FIFA WORLD CUP 26™ JD8021-5</h3>
+              <div class="sh-card__bottom">
+                <span class="sh-card__price">3.500.000 ₫</span>
+                <button class="sh-card__cart"
+                  data-id="ball-wc26"
+                  data-name="QUẢ BÓNG TRIONDA PRO FIFA WORLD CUP 26™ JD8021-5"
+                  data-price="3500000"
+                  data-img="img/Quả Bóng Trionda Pro FIFA World Cup 26™ JD8021-5.webp"
+                  data-category="ball"
+                  aria-label="Thêm vào giỏ">+ Giỏ</button>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="sh-card" data-category="accessory" data-price="180000" data-name="KHĂN QUÀNG CỔ ADIDAS ARGENTINA - MÀU TRẮNG">
+          <a href="product-detail-5.html" class="sh-card__link" aria-label="Xem chi tiết">
+            <div class="sh-card__img-wrap">
+              <img src="img/Chiếc khăn quàng cổ tuyển Argentina.webp" alt="Khăn quàng Argentina" loading="lazy" class="sh-card__img">
+              <button class="sh-card__quick"
+                data-id="acc-scarf-arg"
+                data-name="KHĂN QUÀNG CỔ ADIDAS ARGENTINA - MÀU TRẮNG"
+                data-price="180000"
+                data-img="img/Chiếc khăn quàng cổ tuyển Argentina.webp"
+                data-category="accessory"
+                aria-label="Mua nhanh">⚡ Mua Nhanh</button>
+            </div>
+            <div class="sh-card__info">
+              <span class="sh-card__cat">Phụ Kiện</span>
+              <h3 class="sh-card__name">KHĂN QUÀNG CỔ ADIDAS ARGENTINA - MÀU TRẮNG</h3>
+              <div class="sh-card__bottom">
+                <span class="sh-card__price">180.000 ₫</span>
+                <button class="sh-card__cart"
+                  data-id="acc-scarf-arg"
+                  data-name="KHĂN QUÀNG CỔ ADIDAS ARGENTINA - MÀU TRẮNG"
+                  data-price="180000"
+                  data-img="img/Chiếc khăn quàng cổ tuyển Argentina.webp"
+                  data-category="accessory"
+                  aria-label="Thêm vào giỏ">+ Giỏ</button>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="sh-card" data-category="accessory" data-price="250000" data-name="MŨ LƯỠI TRAI FIFA WORLD CUP 2026™ CHÍNH HÃNG">
+          <a href="product-detail-6.html" class="sh-card__link" aria-label="Xem chi tiết">
+            <div class="sh-card__img-wrap">
+              <img src="img/Mũ Lưỡi Trai WC 2026.webp" alt="Mũ lưỡi trai WC 2026" loading="lazy" class="sh-card__img">
+              <button class="sh-card__quick"
+                data-id="acc-cap-wc26"
+                data-name="MŨ LƯỠI TRAI FIFA WORLD CUP 2026™ CHÍNH HÃNG"
+                data-price="250000"
+                data-img="img/Mũ Lưỡi Trai WC 2026.webp"
+                data-category="accessory"
+                aria-label="Mua nhanh">⚡ Mua Nhanh</button>
+            </div>
+            <div class="sh-card__info">
+              <span class="sh-card__cat">Phụ Kiện</span>
+              <h3 class="sh-card__name">MŨ LƯỠI TRAI FIFA WORLD CUP 2026™ CHÍNH HÃNG</h3>
+              <div class="sh-card__bottom">
+                <span class="sh-card__price">250.000 ₫</span>
+                <button class="sh-card__cart"
+                  data-id="acc-cap-wc26"
+                  data-name="MŨ LƯỠI TRAI FIFA WORLD CUP 2026™ CHÍNH HÃNG"
+                  data-price="250000"
+                  data-img="img/Mũ Lưỡi Trai WC 2026.webp"
+                  data-category="accessory"
+                  aria-label="Thêm vào giỏ">+ Giỏ</button>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="sh-card" data-category="ball" data-price="5500000" data-name="BỘ SƯU TẬP BÓNG MINI LỊCH SỬ WORLD CUP">
+          <a href="product-detail-7.html" class="sh-card__link" aria-label="Xem chi tiết">
+            <div class="sh-card__img-wrap">
+              <img src="img/BỘ SƯU TẬP BÓNG MINI LỊCH SỬ WORLD CUP.jpg" alt="Bóng mini kỷ niệm WC" loading="lazy" class="sh-card__img">
+              <button class="sh-card__quick"
+                data-id="ball-mini-wc"
+                data-name="BỘ SƯU TẬP BÓNG MINI LỊCH SỬ WORLD CUP"
+                data-price="5500000"
+                data-img="img/BỘ SƯU TẬP BÓNG MINI LỊCH SỬ WORLD CUP.jpg"
+                data-category="ball"
+                aria-label="Mua nhanh">⚡ Mua Nhanh</button>
+            </div>
+            <div class="sh-card__info">
+              <span class="sh-card__cat">Bóng</span>
+              <h3 class="sh-card__name">BỘ SƯU TẬP BÓNG MINI LỊCH SỬ WORLD CUP</h3>
+              <div class="sh-card__bottom">
+                <span class="sh-card__price">5.500.000 ₫</span>
+                <button class="sh-card__cart"
+                  data-id="ball-mini-wc"
+                  data-name="BỘ SƯU TẬP BÓNG MINI LỊCH SỬ WORLD CUP"
+                  data-price="5500000"
+                  data-img="img/BỘ SƯU TẬP BÓNG MINI LỊCH SỬ WORLD CUP.jpg"
+                  data-category="ball"
+                  aria-label="Thêm vào giỏ">+ Giỏ</button>
+              </div>
+            </div>
+          </a>
+        </div>
+
+      </div><!-- /sh-grid -->
+
+      <!-- No Results -->
+      <div class="sh-empty" id="shopNoResults" style="display:none;">
+        <div class="sh-empty__icon">📦</div>
+        <h3>Không tìm thấy sản phẩm</h3>
+        <p>Thử chọn danh mục khác.</p>
+        <button class="sh-btn-outline" id="shopClearFilters">Xem tất cả</button>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../Shared/global.js?v=8"></script>
+  <script src="shop2.js?v=8"></script>
+</body>
+</html>

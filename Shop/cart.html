@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB — Giỏ hàng của bạn. Xem lại sản phẩm, điều chỉnh số lượng và tiến hành thanh toán.">
+  <title>Giỏ Hàng — KICKOFF HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../Shared/global.css?v=11">
+  <link rel="stylesheet" href="shop2.css?v=11">
+  <link rel="stylesheet" href="shop.css?v=11">
+</head>
+<body>
+
+  <!-- Canvas nền chiến thuật — JS sẽ vẽ vào đây -->
+  <canvas id="tactical-canvas"></canvas>
+
+  <div id="header-placeholder"></div>
+
+  <!-- ====================================================
+       HERO BANNER (MATCH STYLE)
+       ==================================================== -->
+  <section class="sh-banner page-hero-pad section-pad-sm">
+    <div class="sh-banner__content container">
+      <div class="reveal">
+        <span class="eyebrow-tag">🛍️ KICKOFF HUB STORE</span>
+        <h1 class="sh-banner__title">GIỎ HÀNG<br><span>CỦA BẠN</span></h1>
+        <p class="sh-banner__desc">
+          Sản phẩm chính hãng – Chất lượng đỉnh cao.<br>
+          Kiểm tra lại giỏ hàng trước khi tiến hành thanh toán.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="section-pad">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow-tag">🛒 Giỏ Hàng</span>
+      </div>
+
+      <div class="row g-5 mt-2" id="cartPageContent">
+        <!-- Cart items and summary will be rendered by shop.js -->
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../Shared/global.js?v=9"></script>
+  <script src="shop.js?v=9"></script>
+  <script>
+    // Render cart on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof renderCartPage === 'function') renderCartPage();
+    });
+
+    // Canvas Background Initialization
+    (function initCanvas() {
+      const canvas = document.getElementById('tactical-canvas');
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      let W, H, particles;
+      const mouse = { x: -9999, y: -9999 };
+
+      function resize() {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      document.addEventListener('mousemove', function (e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      function makeParticles() {
+        particles = [];
+        for (let i = 0; i < 60; i++) {
+          particles.push({
+            x:  Math.random() * W,
+            y:  Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: (Math.random() - 0.5) * 0.55,
+          });
+        }
+      }
+      makeParticles();
+      window.addEventListener('resize', makeParticles);
+
+      function draw() {
+        ctx.fillStyle = '#08091a';
+        ctx.fillRect(0, 0, W, H);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const dx   = mouse.x - p.x;
+          const dy   = mouse.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > 0 && dist < 100) {
+            const f = (100 - dist) / 100;
+            p.x -= (dx / dist) * f * 2.2;
+            p.y -= (dy / dist) * f * 2.2;
+          }
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q  = particles[j];
+            const dd = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dd < 120) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(255,255,255,${0.12 - dd / 1200})`;
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
+          }
+
+          const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (md < 180) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(250,204,21,${0.15 - md / 1200})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB — Khám phá câu chuyện của ba huyền thoại bóng đá: Messi, Ronaldo và Neymar. Trải nghiệm điện ảnh độc đáo.">
+  <title>Câu Chuyện Huyền Thoại — KICKOFF HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome (icon loa overlay video) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../Shared/global.css">
+  <link rel="stylesheet" href="story.css">
+</head>
+<body class="story-index-body">
+
+  <div id="header-placeholder"></div>
+
+  <!-- ====================================================================
+       1. SPLASH SCREEN — "LAST DANCE"
+       Hiển thị khi load trang, tự động mờ dần sau ~2.5s.
+       ==================================================================== -->
+  <div id="splash-screen" aria-live="polite" aria-label="Màn hình mở đầu">
+    <div id="splash-text-wrap">
+      <p class="splash-pre">The Final Chapter</p>
+      <h1 id="splash-headline">LAST DANCE</h1>
+      <p class="splash-sub">Câu Chuyện Bóng Đá Đỉnh Cao</p>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       2. PLAYER TEASER VIDEO OVERLAY
+       Hiển thị khi click chọn cầu thủ; ẩn theo mặc định.
+       ==================================================================== -->
+  <div id="player-video-overlay" aria-modal="true" role="dialog" aria-label="Video teaser cầu thủ" style="display:none;">
+
+    <!-- Video element — src được gán bằng JS khi click -->
+    <video
+      id="overlay-video"
+      playsinline
+      preload="auto"
+      src=""
+      aria-label="Video giới thiệu cầu thủ"
+    ></video>
+
+    <!-- Gradient overlay để text hiển thị rõ hơn -->
+    <div class="overlay-video-gradient" aria-hidden="true"></div>
+
+    <!-- Controls: Tắt/Mở âm thanh + Bỏ qua -->
+    <div class="overlay-controls">
+
+      <!-- Nút Bật/Tắt âm thanh overlay video -->
+      <button id="overlayMuteBtn" class="overlay-ctrl-btn" aria-label="Bật/tắt âm thanh">
+        <i class="fas fa-volume-up" id="overlayMuteIcon"></i>
+        <span class="overlay-ctrl-label">Âm thanh</span>
+      </button>
+
+      <!-- Nút Bỏ qua — click sẽ navigate đến story-detail -->
+      <button id="overlaySkipBtn" class="overlay-skip-btn" aria-label="Bỏ qua video">
+        <span>Bỏ qua</span>
+        <i class="fas fa-forward-step"></i>
+      </button>
+
+    </div>
+
+    <!-- Tên cầu thủ + progress bar -->
+    <div class="overlay-player-info">
+      <p class="overlay-player-name" id="overlayPlayerName"></p>
+      <div class="overlay-progress-bar">
+        <div class="overlay-progress-fill" id="overlayProgressFill"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====================================================================
+       3. FULLSCREEN 3-COLUMN SELECTION
+       Mỗi cột dùng data-player và data-url để JS xử lý click.
+       KHÔNG dùng thẻ <a> để jQuery có thể chặn và chèn video vào giữa.
+       ==================================================================== -->
+  <main class="story-index-main" id="storyIndexMain" aria-label="Chọn câu chuyện huyền thoại">
+
+    <!-- Cột 1: Cristiano Ronaldo -->
+    <div class="story-col story-col--cr7"
+         data-player="cr7"
+         data-player-name="C. RONALDO"
+         data-video-src="/Story/video/cr7.mp4"
+         data-url="story-cr7.html"
+         role="button"
+         tabindex="0"
+         aria-label="Xem câu chuyện Cristiano Ronaldo">
+      <div class="story-col-overlay"></div>
+      <div class="story-col-content">
+        <span class="story-col-number">01</span>
+        <div class="story-col-player">
+          <h2 class="story-col-name">C. RONALDO</h2>
+          <p class="story-col-nickname">CR7</p>
+          <span class="story-col-country">🇵🇹 Portugal</span>
+        </div>
+        <p class="story-col-cta">Khám Phá →</p>
+      </div>
+    </div>
+
+    <!-- Cột 2: Lionel Messi (center) -->
+    <div class="story-col story-col--messi story-col--center"
+         data-player="messi"
+         data-player-name="L. MESSI"
+         data-video-src="/Story/video/m10.mp4"
+         data-url="story-messi.html"
+         role="button"
+         tabindex="0"
+         aria-label="Xem câu chuyện Lionel Messi">
+      <div class="story-col-overlay"></div>
+      <div class="story-col-spotlight"></div>
+      <div class="story-col-content">
+        <span class="story-col-number">02</span>
+        <div class="story-col-player">
+          <h2 class="story-col-name">L. MESSI</h2>
+          <p class="story-col-nickname">La Pulga</p>
+          <span class="story-col-country">🇦🇷 Argentina</span>
+        </div>
+        <p class="story-col-cta">Khám Phá →</p>
+      </div>
+    </div>
+
+    <!-- Cột 3: Neymar Jr. -->
+    <div class="story-col story-col--neymar"
+         data-player="neymar"
+         data-player-name="NEYMAR JR."
+         data-video-src="/Story/video/ney.mp4"
+         data-url="story-neymar.html"
+         role="button"
+         tabindex="0"
+         aria-label="Xem câu chuyện Neymar Jr.">
+      <div class="story-col-overlay"></div>
+      <div class="story-col-content">
+        <span class="story-col-number">03</span>
+        <div class="story-col-player">
+          <h2 class="story-col-name">NEYMAR JR.</h2>
+          <p class="story-col-nickname">Ney</p>
+          <span class="story-col-country">🇧🇷 Brasil</span>
+        </div>
+        <p class="story-col-cta">Khám Phá →</p>
+      </div>
+    </div>
+
+    <!-- Hint text -->
+    <div class="story-index-hint">
+      <span>Hover để xem — Click để khám phá câu chuyện</span>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../Shared/global.js"></script>
+  <script src="story.js"></script>
+</body>
+</html>

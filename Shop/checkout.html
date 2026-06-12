@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB — Xác nhận đơn hàng và hoàn tất thanh toán.">
+  <title>Thanh Toán — KICKOFF HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Page-specific CSS -->
+  <link rel="stylesheet" href="shop2.css">
+
+  <style>
+    /* Premium Checkout Form Styles */
+    #checkoutForm .form-floating .form-control {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--clr-white);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+    
+    #checkoutForm .form-floating .form-control:focus {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--clr-gold);
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.15);
+    }
+    
+    #checkoutForm .form-floating label {
+      color: rgba(255, 255, 255, 0.5);
+      padding-left: 1.2rem;
+    }
+    
+    #checkoutForm .form-floating .form-control:focus ~ label,
+    #checkoutForm .form-floating .form-control:not(:placeholder-shown) ~ label {
+      color: var(--clr-gold);
+      opacity: 0.9;
+    }
+    
+    /* Error states for jQuery validation */
+    #checkoutForm .form-control.error {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.15) !important;
+    }
+    
+    #checkoutForm div.error {
+      color: #ef4444;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      margin-left: 12px;
+      display: block;
+      font-style: italic;
+      position: static;
+      transform: none;
+    }
+  </style>
+  <!-- SweetAlert2 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  
+  <link rel="stylesheet" href="../Shared/global.css">
+  <link rel="stylesheet" href="shop.css">
+  
+  <!-- EmailJS Integration -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>
+    (function () {
+      emailjs.init('YOUR_PUBLIC_KEY'); // Thay bằng Public Key thật của bạn
+    })();
+  </script>
+
+  <style>
+    /* Checkout Summary Items */
+    .checkout-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .checkout-item-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+    .checkout-item-info {
+      flex: 1;
+    }
+    .checkout-item-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--clr-white);
+      margin: 0 0 4px 0;
+    }
+    .checkout-item-price {
+      font-size: 0.9rem;
+      color: var(--clr-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas nền chiến thuật — JS sẽ vẽ vào đây -->
+  <canvas id="tactical-canvas"></canvas>
+
+  <div id="header-placeholder"></div>
+
+  <!-- ====================================================
+       HERO BANNER (MATCH STYLE)
+       ==================================================== -->
+  <section class="sh-banner page-hero-pad section-pad-sm">
+    <div class="sh-banner__content container">
+      <div class="reveal">
+        <span class="eyebrow-tag">🛍️ KICKOFF HUB STORE</span>
+        <h1 class="sh-banner__title">THANH TOÁN<br><span>ĐƠN HÀNG</span></h1>
+        <p class="sh-banner__desc">
+          Bảo mật an toàn tuyệt đối – Hỗ trợ đa dạng phương thức.<br>
+          Hoàn tất đơn hàng để nhận ngay sản phẩm chất lượng đỉnh cao.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="section-pad">
+    <div class="container">
+      <div class="row g-5">
+        
+        <!-- ==========================================
+             LEFT: CHECKOUT FORM
+             ========================================== -->
+        <div class="col-lg-7">
+          <div class="checkout-form-card p-4 p-md-5 rounded" style="background: rgba(12, 16, 30, 0.7); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
+            
+            <div class="d-flex align-items-center mb-4">
+              <div class="bg-gold text-dark rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 48px; height: 48px; font-size: 1.5rem;">
+                <i class="bi bi-box-seam"></i>
+              </div>
+              <div>
+                <h2 class="m-0 text-white fw-bold" style="font-family: var(--font-display); letter-spacing: 1px;">THÔNG TIN GIAO HÀNG</h2>
+                <p class="text-muted m-0" style="font-size: 0.9rem;">Vui lòng điền đầy đủ và chính xác thông tin để nhận hàng nhanh nhất</p>
+              </div>
+            </div>
+
+            <hr class="border-secondary mb-4">
+
+            <form id="checkoutForm" novalidate aria-label="Biểu mẫu thông tin giao hàng">
+              
+              <!-- Họ và tên -->
+              <div class="form-floating mb-4">
+                <input type="text" class="form-control" id="coName" name="coName" placeholder="Họ và tên" required>
+                <label for="coName"><i class="bi bi-person me-2"></i>Họ và tên người nhận</label>
+              </div>
+              
+              <div class="row g-4 mb-4">
+                <!-- Số điện thoại -->
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="tel" class="form-control" id="coPhone" name="coPhone" placeholder="Số điện thoại" required>
+                    <label for="coPhone"><i class="bi bi-telephone me-2"></i>Số điện thoại</label>
+                  </div>
+                </div>
+                <!-- Email -->
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="coEmail" name="coEmail" placeholder="Email" required>
+                    <label for="coEmail"><i class="bi bi-envelope me-2"></i>Địa chỉ Email</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Địa chỉ -->
+              <div class="form-floating mb-4">
+                <input type="text" class="form-control" id="coAddress" name="coAddress" placeholder="Địa chỉ giao hàng chi tiết" required>
+                <label for="coAddress"><i class="bi bi-geo-alt me-2"></i>Địa chỉ giao hàng chi tiết (Số nhà, Đường, Phường/Xã...)</label>
+              </div>
+
+              <!-- Ghi chú (Optional) -->
+              <div class="form-floating mb-5">
+                <textarea class="form-control" id="coNote" placeholder="Ghi chú đơn hàng" style="height: 100px"></textarea>
+                <label for="coNote"><i class="bi bi-chat-left-text me-2"></i>Ghi chú thêm (Không bắt buộc)</label>
+              </div>
+
+              <!-- Nút Xác Nhận Thanh Toán -->
+              <button type="submit" class="btn-gold w-100 py-3 fs-5 fw-bold" id="btnCheckoutSubmit" style="border-radius: 12px; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 10px 20px rgba(250,204,21,0.2);">
+                <i class="bi bi-shield-lock me-2"></i> TIẾN HÀNH THANH TOÁN
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             RIGHT: ORDER SUMMARY
+             ========================================== -->
+        <div class="col-lg-5">
+          <div class="cart-summary p-4 rounded" style="background: var(--clr-bg-surface); border: 1px solid var(--glass-border);">
+            <h3 class="text-gold mb-4" style="font-family: var(--font-display);">ĐƠN HÀNG CỦA BẠN</h3>
+            
+            <div id="checkoutItemsList" class="mb-4">
+              <!-- JS Render -->
+            </div>
+            
+            <hr class="border-secondary">
+            
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="fs-5 text-white">Tổng cộng:</span>
+              <span id="checkoutTotalAmount" class="fs-3 fw-bold text-gold">0 ₫</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       MODAL QR CODE THANH TOÁN
+       ====================================================================== -->
+  <div class="modal fade" id="qrModal" tabindex="-1" aria-labelledby="qrModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center text-white" style="background: var(--clr-bg-surface); border: 1px solid var(--clr-gold);">
+        <div class="modal-header border-bottom border-secondary">
+          <h5 class="modal-title text-gold fw-bold" id="qrModalLabel">Thanh Toán Chuyển Khoản</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body py-5">
+          <!-- Ảnh QR Code (Để trống src) -->
+          <img src="" alt="Mã QR Thanh Toán" id="qrCodeImg" class="img-fluid mb-4" style="max-width: 250px; background: white; padding: 10px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+          
+          <h4 class="fs-5 mb-2">Vui lòng quét mã để thanh toán đơn hàng</h4>
+          <p class="text-muted fst-italic mb-0">Tổng số tiền: <strong class="text-gold fs-4" id="modalAmount"></strong></p>
+        </div>
+        <div class="modal-footer border-top border-secondary justify-content-center">
+          <button type="button" class="btn btn-outline-light me-3" data-bs-dismiss="modal">Đóng</button>
+          <button type="button" class="btn-gold" id="btnConfirmPaid">XÁC NHẬN ĐÃ CHUYỂN KHOẢN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- jQuery Validate -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/localization/messages_vi.min.js"></script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function(){
+      emailjs.init("tepe0IyAiT8v99QAP");
+    })();
+  </script>
+  
+  <script src="../Shared/global.js?v=11"></script>
+  <script src="shop.js?v=11"></script>
+
+  <script>
+    // Canvas Background Initialization
+    (function initCanvas() {
+      const canvas = document.getElementById('tactical-canvas');
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      let W, H, particles;
+      const mouse = { x: -9999, y: -9999 };
+
+      function resize() {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      document.addEventListener('mousemove', function (e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      function makeParticles() {
+        particles = [];
+        for (let i = 0; i < 60; i++) {
+          particles.push({
+            x:  Math.random() * W,
+            y:  Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: (Math.random() - 0.5) * 0.55,
+          });
+        }
+      }
+      makeParticles();
+      window.addEventListener('resize', makeParticles);
+
+      function draw() {
+        ctx.fillStyle = '#08091a';
+        ctx.fillRect(0, 0, W, H);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const dx   = mouse.x - p.x;
+          const dy   = mouse.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > 0 && dist < 100) {
+            const f = (100 - dist) / 100;
+            p.x -= (dx / dist) * f * 2.2;
+            p.y -= (dy / dist) * f * 2.2;
+          }
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q  = particles[j];
+            const dd = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dd < 120) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(255,255,255,${0.12 - dd / 1200})`;
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
+          }
+
+          const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (md < 180) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(250,204,21,${0.15 - md / 1200})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>

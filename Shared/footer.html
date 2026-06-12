@@ -1,0 +1,284 @@
+<!-- KICKOFF HUB — Cinematic Footer Component -->
+<!-- Injected into all pages via global.js loadComponent() -->
+
+<footer id="site-footer" class="footer-cinematic">
+  <!-- Top Gold Divider -->
+  <div class="footer-divider"></div>
+  
+  <div class="container footer-container px-3 px-md-4">
+    <!-- Huge Watermark -->
+    <div class="footer-watermark" aria-hidden="true">KICKOFF</div>
+    
+    <div class="row g-4 position-relative z-1">
+      <!-- Cột 1: Brand & Slogan -->
+      <div class="col-lg-4 col-md-12 pe-lg-5">
+        <a href="index.html" class="footer-logo-main">
+          <svg width="28" height="28" viewBox="0 0 22 22" fill="none" class="me-2">
+            <circle cx="11" cy="11" r="10" stroke="#facc15" stroke-width="1.5"/>
+            <path d="M11 4 L14 9 H8 Z" fill="#facc15"/>
+            <path d="M11 18 L8 13 H14 Z" fill="#facc15" opacity="0.5"/>
+            <path d="M4 11 L9 8 V14 Z" fill="white" opacity="0.6"/>
+            <path d="M18 11 L13 14 V8 Z" fill="white" opacity="0.6"/>
+          </svg>
+          KICKOFF <span class="text-gold" style="margin-left: 6px;">HUB</span>
+        </a>
+        <p class="footer-manifesto mt-4">
+          "Hơn cả một trang tin tức. Đây là nơi tôn vinh những huyền thoại, kết nối hàng triệu nhịp đập đam mê và sống cùng từng khoảnh khắc lịch sử của FIFA World Cup 2026."
+        </p>
+        <div class="social-links-cinematic mt-4">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- Cột 2 & 3: Links -->
+      <div class="col-lg-4 col-md-6 d-flex justify-content-lg-around">
+        <div class="footer-nav-col">
+          <h4 class="footer-title">Khám Phá</h4>
+          <ul class="footer-menu">
+            <li><a href="News_Match/match.html">Lịch Thi Đấu</a></li>
+            <li><a href="News_Match/news.html">Tin Tức Độc Quyền</a></li>
+            <li><a href="Shop/shop.html">Cửa Hàng Vật Phẩm</a></li>
+            <li><a href="Story/story-index.html">Câu Chuyện Huyền Thoại</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h4 class="footer-title">Hỗ Trợ</h4>
+          <ul class="footer-menu">
+            <li><a href="Contact/contact.html">Liên Hệ</a></li>
+            <li><a href="#">Hướng Dẫn Mua Hàng</a></li>
+            <li><a href="#">Chính Sách Đổi Trả</a></li>
+            <li><a href="#">Điều Khoản Dịch Vụ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Cột 4: Newsletter -->
+      <div class="col-lg-4 col-md-6">
+        <h4 class="footer-title">Gia Nhập Đế Chế</h4>
+        <p class="newsletter-desc">
+          Trở thành người đầu tiên nhận thông tin về lịch thi đấu và ưu đãi vật phẩm độc quyền từ KICKOFF HUB.
+        </p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Chào mừng bạn đến với KICKOFF HUB!');">
+          <div class="input-glow-wrap">
+            <input type="email" placeholder="Nhập email của bạn..." required>
+            <button type="submit" aria-label="Đăng ký">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom-bar">
+      <p class="copyright">© <span id="footer-year">2026</span> KICKOFF HUB. Tự hào đồng hành cùng World Cup 2026.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <span class="dot">•</span>
+        <a href="#">Terms</a>
+        <span class="dot">•</span>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* CSS nhúng thẳng vào footer để dễ quản lý component */
+    .footer-cinematic {
+      background: #020617;
+      position: relative;
+      overflow: hidden;
+      color: #f0f4ff;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      padding-top: 40px;
+    }
+
+    .footer-divider {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(250,204,21,0.5), transparent);
+    }
+
+    .footer-container {
+      position: relative;
+      padding-bottom: 40px;
+    }
+
+    .footer-watermark {
+      position: absolute;
+      top: -40px;
+      left: -20px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 15rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.015);
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.05em;
+    }
+
+    .footer-logo-main {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.05em;
+    }
+    .text-gold { color: #facc15; }
+
+    .footer-manifesto {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(240,244,255,0.5);
+      border-left: 2px solid rgba(250,204,21,0.3);
+      padding-left: 16px;
+    }
+
+    .social-links-cinematic {
+      display: flex;
+      gap: 12px;
+    }
+    .social-btn {
+      width: 40px; height: 40px;
+      display: flex;
+      align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      background: rgba(255,255,255,0.02);
+    }
+    .social-btn:hover {
+      background: #facc15;
+      color: #020617;
+      border-color: #facc15;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(250,204,21,0.2);
+    }
+
+    .footer-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #fff;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .footer-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px; left: 0;
+      width: 30px; height: 2px;
+      background: #facc15;
+    }
+
+    .footer-menu {
+      list-style: none;
+      padding: 0; margin: 0;
+    }
+    .footer-menu li { margin-bottom: 12px; }
+    .footer-menu a {
+      color: rgba(240,244,255,0.6);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s, padding-left 0.3s;
+    }
+    .footer-menu a:hover {
+      color: #facc15;
+      padding-left: 5px;
+    }
+
+    .newsletter-desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(240,244,255,0.6);
+      margin-bottom: 20px;
+    }
+
+    .input-glow-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-glow-wrap input {
+      width: 100%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      padding: 14px 50px 14px 20px;
+      color: #fff;
+      font-size: 0.9rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .input-glow-wrap input:focus {
+      outline: none;
+      border-color: rgba(250,204,21,0.6);
+      box-shadow: 0 0 15px rgba(250,204,21,0.1);
+      background: rgba(0,0,0,0.5);
+    }
+    .input-glow-wrap button {
+      position: absolute;
+      right: 5px;
+      background: #facc15;
+      color: #020617;
+      border: none;
+      width: 40px; height: 40px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center; justify-content: center;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .input-glow-wrap button:hover {
+      background: #fff;
+      transform: scale(1.05);
+    }
+
+    .footer-bottom-bar {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .copyright {
+      font-size: 0.85rem;
+      color: rgba(240,244,255,0.4);
+      margin: 0;
+    }
+    .footer-legal a {
+      font-size: 0.85rem;
+      color: rgba(240,244,255,0.4);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-legal a:hover { color: #facc15; }
+    .footer-legal .dot {
+      color: rgba(255,255,255,0.2);
+      margin: 0 8px;
+    }
+
+    @media (max-width: 991px) {
+      .footer-watermark { font-size: 8rem; top: -20px; }
+      .footer-nav-col { margin-top: 30px; }
+      .footer-bottom-bar { flex-direction: column; text-align: center; gap: 15px; }
+    }
+  </style>
+</footer>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB — Neymar Jr: Vũ Điệu Dang Dở. Hành trình của Hoàng tử bóng đá và cái hẹn tối thượng với định mệnh năm 2026.">
+  <title>Neymar Jr — Vũ Điệu Dang Dở | KICKOFF HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../Shared/global.css">
+  <link rel="stylesheet" href="story.css">
+
+  <style>
+    /* Neymar Theme — Neon Green & Gold on Black */
+    :root {
+      --story-neon: #00FF66;
+      --story-gold: #FFD700;
+      --story-neon-dim: rgba(0,255,102,0.5);
+    }
+
+    .slide-title-hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+    }
+    /* Neon streak background */
+    .neon-streaks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .neon-streak {
+      position: absolute;
+      width: 2px;
+      height: 30%;
+      background: linear-gradient(to bottom, transparent, var(--story-neon), transparent);
+      opacity: 0.15;
+      animation: streakMove linear infinite;
+    }
+    @keyframes streakMove {
+      0% { transform: translateY(-100%); opacity: 0; }
+      20% { opacity: 0.2; }
+      80% { opacity: 0.2; }
+      100% { transform: translateY(400%); opacity: 0; }
+    }
+    .slide-title-hero__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .slide-title-hero__eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: rgba(0,255,102,0.5);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .slide-title-hero__name {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 0.9;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      text-shadow: 0 0 40px rgba(0,255,102,0.15);
+    }
+    .slide-title-hero__subtitle {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.2rem, 4vw, 2.5rem);
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      color: #00FF66;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .slide-title-hero__desc {
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.5);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.9;
+    }
+    .scroll-cue { display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.5; animation: bounce 2s ease-in-out infinite; }
+    .scroll-cue span { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: #00FF66; }
+    .scroll-cue-line { width: 1px; height: 50px; background: linear-gradient(to bottom, #00FF66, transparent); }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+    .story-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: #000;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0;
+    }
+    .story-section + .story-section { border-top: 1px solid rgba(0,255,102,0.08); }
+    .section-label-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(0,255,102,0.7);
+      border: 1px solid rgba(0,255,102,0.25);
+      padding: 4px 14px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .section-ch-num { font-family: 'Oswald', sans-serif; font-size: 0.75rem; font-weight: 300; letter-spacing: 0.4em; color: rgba(255,255,255,0.3); text-transform: uppercase; display: block; margin-bottom: 12px; }
+    .section-headline { font-family: 'Oswald', sans-serif; font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 700; color: #fff; line-height: 1; text-transform: uppercase; margin-bottom: 24px; }
+    .section-headline .neon { color: #00FF66; }
+    .section-headline .gold { color: #FFD700; }
+    .story-body-text { font-size: clamp(0.9rem, 1.5vw, 1rem); font-weight: 300; color: rgba(255,255,255,0.65); line-height: 2; }
+    .story-body-text li { list-style: none; padding-left: 20px; position: relative; margin-bottom: 8px; }
+    .story-body-text li::before { content: '—'; position: absolute; left: 0; color: #00FF66; }
+    .story-img-frame { position: relative; }
+    .story-img-frame img { width: 100%; height: 500px; object-fit: cover; filter: brightness(0.85) saturate(0.9); border: 1px solid rgba(0,255,102,0.15); }
+    .story-img-frame::after { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(0,255,102,0.08); pointer-events: none; }
+
+    /* Blockquote slide */
+    .blockquote-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      border-top: 1px solid rgba(0,255,102,0.08);
+      padding: 80px 24px;
+    }
+    .big-quote { max-width: 860px; text-align: center; }
+    .big-quote__text { font-family: 'Oswald', sans-serif; font-size: clamp(1.4rem, 3.5vw, 2.4rem); font-weight: 300; color: #fff; line-height: 1.6; margin-bottom: 32px; position: relative; }
+    .big-quote__author { font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase; color: #00FF66; margin-bottom: 20px; }
+    .big-quote__note { font-size: 0.9rem; font-style: italic; color: rgba(0,255,102,0.4); max-width: 600px; margin: 0 auto; line-height: 1.8; }
+
+    /* Pele tribute */
+    .pele-tribute {
+      min-height: 100vh;
+      background: #000;
+      border-top: 1px solid rgba(0,255,102,0.08);
+      display: flex;
+      align-items: center;
+      padding: 80px 24px;
+    }
+    .pele-overlay-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(0,255,102,0.05) 0%, rgba(0,0,0,0.8) 100%);
+      border: 1px solid rgba(0,255,102,0.15);
+      padding: 60px 48px;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .pele-overlay-card::before {
+      content: '👑';
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 24px;
+      filter: grayscale(1);
+      opacity: 0.4;
+    }
+
+    .triad-section {
+      min-height: 100vh;
+      background: #000;
+      border-top: 1px solid rgba(0,255,102,0.08);
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+    }
+    .triad-tile { background: rgba(0,255,102,0.03); border: 1px solid rgba(0,255,102,0.12); padding: 40px 32px; text-align: center; height: 100%; transition: border-color 0.3s, background 0.3s; }
+    .triad-tile:hover { border-color: rgba(0,255,102,0.3); background: rgba(0,255,102,0.06); }
+    .triad-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+    .triad-title { font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.1em; color: #00FF66; text-transform: uppercase; margin-bottom: 16px; }
+    .triad-body { font-size: 0.9rem; font-weight: 300; color: rgba(255,255,255,0.6); line-height: 1.9; }
+
+    .closing-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      border-top: 1px solid rgba(0,255,102,0.08);
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .closing-quote { font-family: 'Oswald', sans-serif; font-size: clamp(1.3rem, 3.5vw, 2.5rem); font-weight: 700; color: #fff; line-height: 1.4; max-width: 800px; margin: 0 auto 24px; text-transform: uppercase; }
+    .closing-author { font-size: 1rem; letter-spacing: 0.3em; color: #00FF66; text-transform: uppercase; margin-bottom: 48px; }
+    .btn-shop-neon { display: inline-flex; align-items: center; gap: 12px; padding: 16px 40px; font-family: 'Oswald', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #00FF66; border: 1px solid rgba(0,255,102,0.4); text-decoration: none; transition: all 0.3s; }
+    .btn-shop-neon:hover { background: rgba(0,255,102,0.1); border-color: #00FF66; color: #fff; box-shadow: 0 0 20px rgba(0,255,102,0.2); }
+    .btn-back-neon { display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.15); text-decoration: none; transition: all 0.3s; margin-right: 16px; }
+    .btn-back-neon:hover { border-color: rgba(0,255,102,0.4); color: #00FF66; }
+    .reveal { opacity: 0; transform: translateY(40px); }
+  </style>
+</head>
+<body style="background:#000; color:#fff;">
+
+  <div id="header-placeholder"></div>
+
+  <!-- ====================================================
+       SLIDE 1: MỞ MÀN — NEYMAR JR
+       ==================================================== -->
+  <section class="slide-title-hero" id="slide-1">
+    <div class="neon-streaks" id="neonStreaks"></div>
+
+    <div class="slide-title-hero__content">
+      <span class="slide-title-hero__eyebrow reveal">KICKOFF HUB — CÂU CHUYỆN HUYỀN THOẠI</span>
+      <h1 class="slide-title-hero__name reveal reveal-delay-1">NEYMAR<br>JR</h1>
+      <p class="slide-title-hero__subtitle reveal reveal-delay-2">VŨ ĐIỆU DANG DỞ</p>
+      <p class="slide-title-hero__desc reveal reveal-delay-3">
+        Hành trình của "Hoàng tử bóng đá" cuối cùng dám đem niềm vui thuần khiết của đường phố lên sân cỏ đỉnh cao, và cái hẹn tối thượng với định mệnh năm 2026.
+      </p>
+      <div class="scroll-cue reveal reveal-delay-3">
+        <span>Cuộn xuống</span>
+        <div class="scroll-cue-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 2: HOÀNG TỬ ĐƯỜNG PHỐ
+       ==================================================== -->
+  <section class="story-section" id="slide-2">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 order-lg-2">
+          <div class="story-img-frame reveal">
+            <img src="/Story/img/ney1.jpg"
+                 alt="Neymar câu lạc bộ Santos"
+                 onerror="this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=900&fit=crop&q=85'">
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <span class="section-ch-num reveal">Chương 01</span>
+          <span class="section-label-tag reveal">The Chosen One</span>
+          <h2 class="section-headline reveal reveal-delay-1">ĐỨA TRẺ<br>ĐƯỢC <span class="neon">CHỌN</span></h2>
+          <div class="story-body-text reveal reveal-delay-2">
+            <p>Trưởng thành từ những khu ổ chuột vùng Santos, Neymar mang trong mình dòng máu <span style="color:#00FF66; font-style:italic">"Joga Bonito"</span> — triết lý bóng đá vị nghệ thuật thuần túy của người Brazil.</p>
+            <ul style="margin-top: 16px; padding: 0;">
+              <li>Đánh bại mọi định kiến bằng những cú đi bóng ngẫu hứng, những pha xỏ háng làm bẽ bàng các hậu vệ hàng đầu từ khi còn là một thiếu niên.</li>
+              <li>Trở thành niềm hy vọng duy nhất gánh vác cả một quốc gia cuồng nhiệt bóng đá, người được Pele lựa chọn để kế thừa chiếc áo số 10 huyền thoại của Selecao.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 3: BỨT PHÁ CHÂU ÂU — MSN TRIO
+       ==================================================== -->
+  <section class="story-section" id="slide-3" style="border-top: 1px solid rgba(0,255,102,0.08);">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="story-img-frame reveal">
+            <img src="/Story/img/ney2.jpg"
+                 alt="Bộ ba MSN Champions League 2015"
+                 onerror="this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=900&fit=crop&q=85'">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <span class="section-ch-num reveal">Chương 02</span>
+          <span class="section-label-tag reveal">The Trio MSN</span>
+          <h2 class="section-headline reveal reveal-delay-1">CHINH PHỤC<br><span class="gold">TRỜI ÂU</span></h2>
+          <div class="story-body-text reveal reveal-delay-2">
+            <p>Bước ra khỏi Nam Mỹ, Neymar gia nhập Barcelona và cùng Messi, Suarez tạo nên bộ ba nguyên tử <span style="color:#FFD700; font-weight:600">"MSN"</span> khiếp sợ nhất lịch sử bóng đá hiện đại.</p>
+            <p style="margin-top: 16px;">Anh ghi bàn, anh kiến tạo, anh nâng cao chiếc cúp bạc Champions League danh giá ở tuổi 23. Cả thế giới đều tin rằng, ngày "Hoàng tử" bước lên ngôi vị "Nhà vua" đoạt Quả Bóng Vàng chỉ còn là vấn đề thời gian.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 4: BI KỊCH CỦA MỘT THIÊN TÀI — BLOCKQUOTE
+       ==================================================== -->
+  <section class="blockquote-section" id="slide-4">
+    <div class="big-quote">
+      <span class="section-ch-num reveal" style="text-align:center; margin-bottom:24px;">Chương 03 — The Price of Joy</span>
+      <div class="section-label-tag reveal" style="margin-bottom: 32px;">BI KỊCH CỦA MỘT THIÊN TÀI</div>
+      <p class="big-quote__text reveal reveal-delay-1" style="font-size: clamp(1.2rem, 3vw, 2.2rem);">
+        Người ta muốn tôi chơi bóng như một cỗ máy, nhưng tôi là một vũ công Samba. Họ triệt hạ đôi chân tôi, họ chỉ trích lối sống của tôi, nhưng họ không hiểu rằng nếu không có niềm vui, tôi không còn là Neymar nữa.
+      </p>
+      <p class="big-quote__author reveal reveal-delay-2">— Neymar Jr</p>
+      <p class="big-quote__note reveal reveal-delay-3" style="color: rgba(0,255,102,0.4);">
+        Những chấn thương mắt cá dai dẳng và những lần lỡ hẹn cay đắng tại các vòng knock-out World Cup đã biến sự nghiệp của anh thành một cuốn phim buồn đầy tiếc nuối.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 5: LỜI HỨA VỚI VUA PELE
+       ==================================================== -->
+  <section class="pele-tribute" id="slide-5">
+    <div class="container">
+      <div class="pele-overlay-card reveal">
+        <span class="section-ch-num" style="text-align:center; margin-bottom:16px;">Chương 04 — The Sacred Promise</span>
+        <h2 class="section-headline reveal reveal-delay-1" style="margin-bottom: 24px;">LỜI HỨA TRƯỚC<br><span class="gold">LINH SÀNG VUA BÓNG ĐÁ</span></h2>
+        <div class="story-body-text reveal reveal-delay-2" style="max-width: 600px; margin: 0 auto; text-align: center;">
+          <p>Dù đã san bằng kỷ lục ghi bàn vĩ đại của Vua bóng đá Pele cho đội tuyển quốc gia, Neymar vẫn mang một món nợ lớn với quê hương: <strong style="color:#FFD700">Chiếc cúp vàng World Cup thứ 6 cho Brazil.</strong></p>
+          <p style="margin-top: 20px; font-style: italic; color: rgba(255,255,255,0.5);">Trước khi ra đi, Pele từng dặn anh: <span style="color:#FFD700">"Hãy tiếp tục truyền cảm hứng, và mang vinh quang về cho đất nước".</span> Lời hứa ấy vẫn luôn đè nặng lên bờ vai của người nghệ sĩ cô độc.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 6: KHÚC CA CUỐI — WORLD CUP 2026
+       ==================================================== -->
+  <section class="story-section" id="slide-6" style="border-top: 1px solid rgba(0,255,102,0.08);">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 order-lg-2">
+          <div class="story-img-frame reveal">
+            <img src="/Story/img/ney3.jpg"
+                 alt="Neymar World Cup 2026"
+                 onerror="this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=900&fit=crop&q=85'">
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <span class="section-ch-num reveal">Chương 05 — The Resurrection</span>
+          <span class="section-label-tag reveal" style="margin-top: 8px;">KHÚC CA CUỐI TẠI BẮC MỸ</span>
+          <h2 class="section-headline reveal reveal-delay-1" style="margin-top: 16px;">VŨ ĐIỆU<br><span class="neon">TÁI SINH</span></h2>
+          <div class="story-body-text reveal reveal-delay-2">
+            <p>Sau những năm tháng bị bủa vây bởi chấn thương và những lời hoài nghi, bước sang năm 2026, Neymar quyết định trở lại võ đài đỉnh cao. Ở tuổi 34, đây là cơ hội cuối cùng để anh cứu rỗi sự nghiệp vĩ đại của mình.</p>
+            <p style="margin-top: 16px;">Anh không còn chạy nhanh như xưa, đôi chân đã mang nhiều vết sẹo, nhưng bộ não thiên tài và khát khao giành cúp vàng vẫn nguyên vẹn. Kỳ World Cup này là lời đáp trả tối thượng của Neymar gửi đến thế giới: <strong style="color:#00FF66">Nghệ thuật đích thực không bao giờ chết!</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SLIDE 7: KẾT MÀN
+       ==================================================== -->
+  <section class="closing-section" id="slide-7">
+    <div>
+      <p class="closing-quote reveal">
+        "Bóng đá là sự thưởng thức.<br>Nếu bạn không còn khiêu vũ,<br>bạn sẽ không thể chiến thắng."
+      </p>
+      <p class="closing-author reveal reveal-delay-1">— Neymar Jr</p>
+      <div class="reveal reveal-delay-2">
+        <a href="story-index.html" class="btn-back-neon">← Câu chuyện khác</a>
+        <a href="../Shop/shop.html" class="btn-shop-neon">Sở hữu áo đấu Neymar →</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../Shared/global.js"></script>
+  <script>
+    // Neon streaks
+    const streaksContainer = document.getElementById('neonStreaks');
+    if (streaksContainer) {
+      const colors = ['rgba(0,255,102,0.6)', 'rgba(255,215,0,0.4)', 'rgba(255,255,255,0.3)'];
+      for (let i = 0; i < 20; i++) {
+        const s = document.createElement('div');
+        s.className = 'neon-streak';
+        s.style.cssText = `
+          left: ${Math.random() * 100}%;
+          background: linear-gradient(to bottom, transparent, ${colors[Math.floor(Math.random() * colors.length)]}, transparent);
+          animation-duration: ${Math.random() * 6 + 4}s;
+          animation-delay: ${Math.random() * 8}s;
+          height: ${20 + Math.random() * 30}%;
+          opacity: ${0.1 + Math.random() * 0.15};
+        `;
+        streaksContainer.appendChild(s);
+      }
+    }
+  </script>
+
+  <!-- GSAP & Lenis Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.36/dist/lenis.min.js"></script>
+  <script src="story-detail.js"></script>
+</body>
+</html>

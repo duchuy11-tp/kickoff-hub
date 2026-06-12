@@ -1,0 +1,606 @@
+/* ==========================================================================
+   Story Module — Cinematic Styles  (v2.1 — Splash + Video Overlay)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   A. SPLASH SCREEN — "LAST DANCE"
+   -------------------------------------------------------------------------- */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999; /* phủ tất cả */
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  pointer-events: all;
+
+  /* Bắt đầu mờ, JS sẽ fade-in rồi fade-out */
+  opacity: 0;
+}
+
+#splash-text-wrap {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.splash-pre {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(250, 204, 21, 0.7);
+}
+
+#splash-headline {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 16vw, 14rem);
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+
+  /* Dramatic text-shadow glow */
+  text-shadow:
+    0 0 60px rgba(250, 204, 21, 0.25),
+    0 0 120px rgba(250, 204, 21, 0.1);
+
+  /* Reveal animation: triggered by JS adding .reveal-text class */
+  transform: translateY(20px) scaleX(0.97);
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#splash-screen.text-in #splash-headline {
+  transform: translateY(0) scaleX(1);
+}
+
+.splash-sub {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   B. PLAYER TEASER VIDEO OVERLAY
+   -------------------------------------------------------------------------- */
+#player-video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #000;
+  display: none; /* shown by jQuery .fadeIn() */
+  align-items: center;
+  justify-content: center;
+}
+
+/* Video fills entire screen */
+#overlay-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Giữ đúng tỷ lệ gốc của video */
+  display: block;
+  /* Default: không muted — người dùng có thể toggle */
+}
+
+/* Gradient overlay để controls và player name hiện rõ */
+.overlay-video-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.0) 40%,
+    rgba(0,0,0,0.7) 100%
+  );
+  pointer-events: none;
+}
+
+/* Controls row: top-right */
+.overlay-controls {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+}
+
+/* Mute button (overlay) */
+.overlay-ctrl-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.overlay-ctrl-btn:hover {
+  background: rgba(250, 204, 21, 0.2);
+  border-color: rgba(250, 204, 21, 0.5);
+  color: var(--clr-gold);
+}
+
+.overlay-ctrl-btn.unmuted {
+  border-color: rgba(250, 204, 21, 0.4);
+  color: var(--clr-gold);
+}
+
+.overlay-ctrl-label {
+  display: none; /* shown on wider screens */
+}
+
+@media (min-width: 576px) {
+  .overlay-ctrl-label { display: inline; }
+}
+
+/* Skip button */
+.overlay-skip-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--clr-white);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.overlay-skip-btn:hover {
+  background: var(--clr-gold);
+  border-color: var(--clr-gold);
+  color: var(--clr-bg-deep);
+}
+
+/* Player name + progress bar — bottom left */
+.overlay-player-info {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+  z-index: 10;
+}
+
+.overlay-player-name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--clr-white);
+  text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+  margin-bottom: 12px;
+}
+
+/* Progress bar (thin gold line that grows as video plays) */
+.overlay-progress-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 400px;
+}
+
+.overlay-progress-fill {
+  height: 100%;
+  background: var(--clr-gold);
+  width: 0%;
+  transition: width 0.5s linear;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   C. STORY INDEX — Fullscreen 3-Column
+   -------------------------------------------------------------------------- */
+.story-index-body {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+.story-index-main {
+  display: flex;
+  height: 100dvh;
+  width: 100%;
+  position: relative;
+}
+
+/* Story columns — converted from <a> to <div> with pointer cursor */
+.story-col {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  transition: flex 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: flex-end;
+  /* Keyboard focus outline */
+  outline: none;
+}
+
+.story-col:hover,
+.story-col:focus-visible {
+  flex: 1.8;
+}
+
+.story-col:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--clr-gold);
+}
+
+/* Backgrounds */
+.story-col--cr7 {
+  background: url('/Story/img/7.jpg') center top / cover no-repeat;
+}
+.story-col--messi {
+  background: url('/Story/img/10.jpg') center top / cover no-repeat;
+}
+.story-col--neymar {
+  background: url('/Story/img/ney.jpg') center top / cover no-repeat;
+}
+
+.story-col-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8,9,26,0.92) 0%, rgba(8,9,26,0.3) 60%, rgba(8,9,26,0.1) 100%);
+  transition: background 500ms ease;
+}
+
+.story-col:hover .story-col-overlay {
+  background: linear-gradient(to top, rgba(8,9,26,0.85) 0%, rgba(8,9,26,0.1) 60%, transparent 100%);
+}
+
+/* Gold spotlight for center (Messi) */
+.story-col-spotlight {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 80%; height: 40%;
+  background: radial-gradient(ellipse at bottom, rgba(250, 204, 21, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.story-col--messi:hover .story-col-spotlight { opacity: 1; }
+
+.story-col-content {
+  position: relative;
+  z-index: 2;
+  padding: 32px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.story-col-number {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: rgba(255,255,255,0.06);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  transition: color 400ms ease;
+  user-select: none;
+}
+
+.story-col:hover .story-col-number { color: rgba(250, 204, 21, 0.15); }
+
+.story-col-player { display: flex; flex-direction: column; gap: 4px; }
+
+.story-col-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+  letter-spacing: 0.06em;
+  color: var(--clr-white);
+  line-height: 1;
+  margin: 0;
+  transition: color var(--transition-fast);
+}
+
+.story-col:hover .story-col-name { color: var(--clr-gold); }
+
+.story-col-nickname {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+  margin: 0;
+}
+
+.story-col-country { font-size: 0.78rem; color: var(--clr-text-faint); }
+
+.story-col-cta {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--clr-gold);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-fast), transform 400ms var(--ease-spring);
+  margin: 0;
+}
+
+.story-col:hover .story-col-cta { opacity: 1; transform: translateY(0); }
+
+/* Vertical separator line */
+.story-col:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 20%; height: 60%;
+  width: 1px;
+  background: var(--glass-border);
+  z-index: 3;
+}
+
+/* Hint at bottom center */
+.story-index-hint {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 9, 26, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-text-faint);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   D. STORY DETAIL — Scrollytelling Chapters
+   -------------------------------------------------------------------------- */
+.story-detail-body { background: var(--clr-bg-deep); }
+
+.story-chapter {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.chapter-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(10px);
+  transform: scale(1.05);
+  z-index: 1;
+}
+
+.chapter-bg--1 { background-image: url('https://images.unsplash.com/photo-1551958219-acbc595b6cc1?w=1920&h=1080&fit=crop&q=80'); }
+.chapter-bg--2 { background-image: url('https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=1920&h=1080&fit=crop&q=80'); }
+.chapter-bg--3 { background-image: url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1920&h=1080&fit=crop&q=80'); }
+.chapter-bg--4 { background-image: url('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=1920&h=1080&fit=crop&q=80'); }
+
+.chapter-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 9, 26, 0.65);
+}
+
+.chapter-player-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-left: 8%;
+  pointer-events: none;
+}
+
+.chapter-player-layer--right { justify-content: flex-end; padding-left: 0; padding-right: 8%; }
+
+.chapter-player-img {
+  height: 90%;
+  max-height: 90dvh;
+  width: auto;
+  object-fit: contain;
+  object-position: top center;
+  opacity: 0;
+  transform: scale(0.94) translateY(20px);
+  transition: opacity 1s var(--ease-out), transform 5s cubic-bezier(0.06, 0.98, 0.2, 1);
+  will-change: transform, opacity;
+  filter: drop-shadow(-20px 0 40px rgba(8, 9, 26, 0.7));
+}
+
+.story-chapter.active .chapter-player-img {
+  animation: playerSlowFloat 8s cubic-bezier(0.06, 0.98, 0.2, 1) both;
+}
+
+@keyframes playerSlowFloat {
+  from { opacity: 0; transform: scale(0.94) translateY(30px); }
+  to   { opacity: 1; transform: scale(1.05) translateY(0); }
+}
+
+.chapter-text-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding-top: 80px;
+}
+
+.chapter-glass-card {
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-spring);
+  transition-delay: 300ms;
+}
+
+.story-chapter.active .chapter-glass-card { opacity: 1; transform: translateY(0); }
+
+.chapter-num {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clr-gold);
+  margin-bottom: 14px;
+}
+
+.chapter-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.5rem;
+}
+
+.chapter-story-text {
+  font-size: 0.95rem;
+  color: var(--clr-text-muted);
+  line-height: 1.8;
+  min-height: 80px;
+  border: 1px dashed rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  font-style: italic;
+}
+
+.chapter-story-text:not(:empty) { border: none; padding: 0; font-style: normal; }
+
+.chapter-footer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+/* Scroll Hint */
+.scroll-hint {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 500ms ease;
+}
+
+.scroll-hint.hidden { opacity: 0; pointer-events: none; }
+
+.scroll-hint-text {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clr-text-faint);
+}
+
+.scroll-hint-arrow {
+  color: var(--clr-text-faint);
+  animation: bounceArrow 1.5s ease-in-out infinite;
+}
+
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+/* Chapter Progress Dots */
+.story-progress-nav {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progress-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 300ms var(--ease-spring);
+}
+
+.progress-dot:hover { border-color: var(--clr-gold); background: var(--clr-gold-dim); }
+.progress-dot.active { background: var(--clr-gold); border-color: var(--clr-gold); transform: scale(1.4); }
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* Splash */
+  #splash-headline { font-size: clamp(4rem, 20vw, 8rem); }
+
+  /* Overlay controls */
+  .overlay-controls { top: 16px; right: 16px; }
+  .overlay-player-info { bottom: 24px; left: 20px; right: 20px; }
+
+  /* Story index: stack on mobile */
+  .story-index-body { overflow-y: auto; height: auto; }
+  .story-index-main { flex-direction: column; height: auto; }
+  .story-col { height: 33dvh; min-height: 200px; }
+  .story-col:hover { flex: 1; }
+  .story-col-name { font-size: 1.6rem; }
+
+  /* Story detail */
+  .chapter-player-layer { opacity: 0.3; padding-left: 0; justify-content: center; }
+  .chapter-player-img { height: 75%; }
+  .chapter-glass-card { padding: 24px; margin: 0 12px; }
+  .chapter-title { font-size: 2rem; }
+  .story-progress-nav { right: 12px; }
+}
+
+/* ==========================================================================
+   GSAP NEON GLOW TEXT EFFECT
+   ========================================================================== */
+.neon-active {
+  text-shadow: 0 0 10px var(--story-accent-glow), 0 0 30px var(--story-accent-glow), 0 0 60px var(--story-accent) !important;
+  transition: text-shadow 0.5s ease-out;
+}

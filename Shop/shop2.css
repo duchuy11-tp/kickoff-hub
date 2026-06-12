@@ -1,0 +1,539 @@
+/* ==========================================================================
+   SHOP2.CSS — KICKOFF HUB Shop Page (Clean Rewrite)
+   Không import global.css — file này hoàn toàn tự cung
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap');
+
+/* --------------------------------------------------------------------------
+   TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  --gold:        #facc15;
+  --gold-dim:    rgba(250,204,21,0.12);
+  --gold-glow:   rgba(250,204,21,0.30);
+  --bg-deep:     #08091a;
+  --bg-card:     rgba(12,16,30,0.82);
+  --text-hi:     #f0f4ff;
+  --text-lo:     rgba(240,244,255,0.55);
+  --text-faint:  rgba(240,244,255,0.28);
+  --border:      rgba(255,255,255,0.07);
+  --border-gold: rgba(250,204,21,0.35);
+  --radius:      14px;
+  --pill:        9999px;
+  --ease:        cubic-bezier(0.16,1,0.3,1);
+  --font-h:      'Oswald', sans-serif;
+  --font-b:      'Be Vietnam Pro', sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   RESET & BASE
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  font-family: var(--font-b);
+  /* KHÔNG đặt background-color — canvas sẽ tự vẽ */
+  color: var(--text-hi);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font-b); cursor: pointer; }
+
+::selection { background: var(--gold); color: #08091a; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #08091a; }
+::-webkit-scrollbar-thumb { background: rgba(250,204,21,0.3); border-radius: 4px; }
+
+/* --------------------------------------------------------------------------
+   CANVAS NỀN — đây là nguồn gốc của màu nền tối
+   -------------------------------------------------------------------------- */
+#tactical-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: -1;          /* z-index: -1 để nằm dưới toàn bộ nội dung */
+  pointer-events: none;
+  display: block;
+}
+
+/* Các thành phần không cần thiết lập z-index: 1 nữa vì canvas đã là -1 */
+.sh-banner,
+.sh-toolbar,
+.sh-products,
+#footer-placeholder {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   HERO BANNER (MATCH STYLE)
+   -------------------------------------------------------------------------- */
+.sh-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.sh-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(250,204,21,.15), transparent 25%),
+    radial-gradient(circle at 80% 25%, rgba(59,130,246,.15), transparent 30%),
+    radial-gradient(circle at 50% 90%, rgba(239,68,68,.10), transparent 25%);
+
+  pointer-events: none;
+}
+
+.sh-banner__title {
+  max-width: 1200px;
+  width: 100%;
+  font-family: var(--font-h);
+  font-size: clamp(4.5rem, 9vw, 8.5rem);
+  line-height: .9;
+  letter-spacing: .05em;
+  text-shadow: 0 0 25px rgba(255,255,255,.15);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  color: #fff;
+  animation: titleGlow 4s infinite alternate;
+}
+
+.sh-banner__title span {
+  color: #facc15;
+  text-shadow: 0 0 20px rgba(250,204,21,.5);
+}
+
+.sh-banner__desc {
+  max-width: 850px;
+  line-height: 1.8;
+  font-size: 1rem;
+  color: rgba(240,244,255,0.85);
+}
+
+@keyframes titleGlow {
+  from {
+    text-shadow: 0 0 15px rgba(255,255,255,.1);
+  }
+  to {
+    text-shadow: 0 0 25px rgba(250,204,21,.2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TOOLBAR
+   -------------------------------------------------------------------------- */
+.sh-toolbar {
+  background: rgba(8,9,26,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.sh-toolbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   SEARCH BAR
+   -------------------------------------------------------------------------- */
+.sh-search {
+  position: relative;
+  flex-grow: 1;
+  max-width: 300px;
+}
+.sh-search__icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-lo);
+  font-size: 0.9rem;
+}
+.sh-search__input {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px 0 40px;
+  border-radius: var(--pill);
+  border: 1px solid var(--border);
+  background: rgba(12,16,30,0.70);
+  color: var(--text-hi);
+  font-family: var(--font-b);
+  font-size: 0.85rem;
+  outline: none;
+  transition: all 0.25s var(--ease);
+}
+.sh-search__input::placeholder {
+  color: var(--text-lo);
+}
+.sh-search__input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(250,204,21,0.12);
+}
+
+.sh-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sh-pill {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--pill);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-lo);
+  font-family: var(--font-b);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: all 0.25s var(--ease);
+}
+
+.sh-pill:hover {
+  color: var(--gold);
+  background: rgba(250,204,21,0.06);
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+.sh-pill.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #08091a;
+  font-weight: 800;
+  box-shadow: 0 4px 16px rgba(250,204,21,0.28);
+}
+
+.sh-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sh-sort__label {
+  font-size: 0.80rem;
+  color: var(--text-lo);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sh-sort__select {
+  height: 40px;
+  padding: 0 36px 0 14px;
+  border-radius: var(--pill);
+  border: 1px solid var(--border);
+  background: rgba(12,16,30,0.70);
+  color: var(--text-hi);
+  font-family: var(--font-b);
+  font-size: 0.80rem;
+  font-weight: 600;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.25s;
+  min-width: 190px;
+}
+.sh-sort__select:hover { border-color: var(--border-gold); }
+.sh-sort__select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(250,204,21,0.12); }
+
+/* --------------------------------------------------------------------------
+   PRODUCT GRID SECTION
+   -------------------------------------------------------------------------- */
+.sh-products {
+  padding: 40px 0 80px;
+}
+
+.sh-count {
+  font-size: 0.82rem;
+  color: var(--text-lo);
+  margin-bottom: 24px;
+}
+.sh-count strong { color: var(--gold); }
+
+.sh-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   PRODUCT CARD
+   -------------------------------------------------------------------------- */
+.sh-card {
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s ease;
+  /* Stagger sẽ được set bởi JS */
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.sh-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sh-card:hover {
+  transform: translateY(-10px);
+  box-shadow:
+    0 20px 48px rgba(0,0,0,0.55),
+    0 0 24px rgba(250,204,21,0.10);
+  border-color: rgba(250,204,21,0.22);
+}
+
+/* Ẩn card khi filter */
+.sh-card.hidden { display: none; }
+
+/* Wrapper link không gạch chân, không màu */
+.sh-card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ----- Ảnh ----- */
+.sh-card__img-wrap {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #0d1020;
+}
+
+.sh-card__img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease), filter 0.5s ease;
+  display: block;
+}
+
+.sh-card:hover .sh-card__img {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 14px rgba(250,204,21,0.50));
+}
+
+/* Badge */
+.sh-card__badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  padding: 3px 10px;
+  border-radius: var(--pill);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+.sh-card__badge--hot { background: rgba(239,68,68,0.85); color: #fff; }
+.sh-card__badge--new { background: rgba(34,197,94,0.85); color: #fff; }
+
+/* Nút Mua Nhanh — ẩn dưới đáy, trượt lên khi hover */
+.sh-card__quick {
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 3;
+
+  padding: 9px 22px;
+  border-radius: var(--pill);
+  border: none;
+  background: var(--gold);
+  color: #08091a;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+
+  transition: bottom 0.32s var(--ease), box-shadow 0.25s ease;
+}
+
+/* Hiệu ứng ánh kim */
+.sh-card__quick::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -80%;
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.40), transparent);
+  transform: skewX(-18deg);
+}
+.sh-card__quick:hover::after {
+  animation: shine 0.55s ease-out forwards;
+}
+@keyframes shine { to { left: 130%; } }
+
+.sh-card:hover .sh-card__quick {
+  bottom: 14px;
+  box-shadow: 0 6px 20px rgba(250,204,21,0.36);
+}
+
+/* ----- Info ----- */
+.sh-card__info {
+  padding: 14px 16px 16px;
+}
+
+.sh-card__cat {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.sh-card__name {
+  font-family: var(--font-b);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-hi);
+  margin: 6px 0 12px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sh-card__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sh-card__price {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.sh-card__cart {
+  padding: 7px 14px;
+  border-radius: var(--pill);
+  border: 1px solid rgba(250,204,21,0.30);
+  background: var(--gold-dim);
+  color: var(--gold);
+  font-size: 0.73rem;
+  font-weight: 700;
+  transition: all 0.22s var(--ease);
+  white-space: nowrap;
+}
+.sh-card__cart:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #08091a;
+  transform: scale(1.04);
+}
+.sh-card__cart:active { transform: scale(0.97); }
+
+/* --------------------------------------------------------------------------
+   NO RESULTS
+   -------------------------------------------------------------------------- */
+.sh-empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-lo);
+}
+.sh-empty__icon { font-size: 3rem; margin-bottom: 1rem; }
+.sh-empty h3 { font-size: 1.2rem; font-weight: 700; color: var(--text-hi); margin-bottom: 0.5rem; }
+.sh-empty p  { font-size: 0.88rem; margin-bottom: 1.5rem; }
+
+.sh-btn-outline {
+  padding: 10px 26px;
+  border-radius: var(--pill);
+  border: 1px solid var(--border-gold);
+  background: transparent;
+  color: var(--gold);
+  font-family: var(--font-b);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.22s var(--ease);
+}
+.sh-btn-outline:hover {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER AREA — hoàn toàn tách khỏi grid sản phẩm
+   -------------------------------------------------------------------------- */
+#footer-placeholder {
+  display: block;
+  width: 100%;
+  clear: both;
+  position: relative;
+  z-index: 1;
+}
+
+#footer-placeholder #site-footer {
+  margin-top: 0;
+  padding: 60px 0 30px;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(250,204,21,0.07), transparent 28%),
+    linear-gradient(180deg, rgba(8,9,26,0.96), #08091a);
+  border-top: 1px solid rgba(250,204,21,0.14);
+}
+
+#footer-placeholder #site-footer .row {
+  display: grid !important;
+  grid-template-columns: 1.4fr 1fr 1fr !important;
+  gap: 40px !important;
+  margin: 0 !important;
+}
+
+#footer-placeholder #site-footer [class*="col-"] {
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  flex: unset !important;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .sh-grid { grid-template-columns: repeat(3,1fr); }
+}
+@media (max-width: 900px) {
+  .sh-grid { grid-template-columns: repeat(2,1fr); }
+  .sh-banner__features { grid-template-columns: repeat(2,1fr); }
+  .sh-toolbar__inner { flex-direction: column; align-items: flex-start; }
+  #footer-placeholder #site-footer .row { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 576px) {
+  .sh-grid { grid-template-columns: repeat(2,1fr); gap: 12px; }
+  .sh-banner { height: 380px; }
+  .sh-banner__features { grid-template-columns: 1fr 1fr; }
+  .sh-feat { padding: 14px 16px; }
+  #footer-placeholder #site-footer .row { grid-template-columns: 1fr !important; }
+}
+
+
+/* Fix Bootstrap Form Floating White Background in Dark Theme */
+.form-floating > .form-control:focus ~ label::after, 
+.form-floating > .form-control:not(:placeholder-shown) ~ label::after,
+.form-floating > .form-control.is-invalid ~ label::after,
+.form-floating > .form-control.is-valid ~ label::after {
+  background-color: #0c101e !important;
+}
+.form-control.is-invalid, .was-validated .form-control:invalid {
+  border-color: #ef4444;
+}
+.invalid-feedback {
+  color: #ef4444;
+}

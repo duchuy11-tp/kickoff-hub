@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKOFF HUB — Sơ đồ chiến thuật tương tác 10 đội tuyển hàng đầu thế giới tại World Cup 2026.">
+  <title>Sơ Đồ Chiến Thuật — KICKOFF HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../Shared/global.css">
+  <link rel="stylesheet" href="lineup.css">
+</head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <!-- ======================================================================
+       SUBPAGE BANNER
+       ====================================================================== -->
+  <section class="subpage-banner">
+    <video class="subpage-banner-video" autoplay loop muted playsinline src=""></video>
+    <div class="subpage-banner-overlay"></div>
+    <div class="subpage-banner-content container text-center">
+      <h1 class="subpage-banner-title">SƠ ĐỒ CHIẾN THUẬT</h1>
+      <p class="subpage-banner-subtitle">10 ĐỘI TUYỂN HÀNG ĐẦU THẾ GIỚI</p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MAIN CONTENT
+       ====================================================================== -->
+  <main class="lineup-main section-pad-sm">
+    <div class="container-fluid container-xl">
+
+      <!-- =================================================================
+           TEAM SELECTOR BAR (Top Bar)
+           ================================================================= -->
+      <section class="team-selector" aria-label="Chọn đội tuyển">
+        <h2 class="team-selector-label">CHỌN ĐỘI TUYỂN</h2>
+        <div class="team-selector-grid" id="teamSelectorGrid" role="tablist" aria-label="Danh sách đội tuyển">
+          <!-- JS sẽ render 10 nút đội tuyển vào đây -->
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TACTICAL PITCH + INFO PANEL
+           ================================================================= -->
+      <div class="lineup-layout">
+
+        <!-- TRÁI: Sân bóng 2D -->
+        <div class="pitch-wrap">
+          <div class="pitch-header">
+            <span class="pitch-formation-badge" id="pitchFormationBadge">4-3-3</span>
+            <span class="pitch-team-name" id="pitchTeamName">Argentina</span>
+          </div>
+
+          <!-- Sân bóng: toàn bộ vẽ bằng CSS, players định vị absolute bên trong -->
+          <div class="pitch" id="tacticalPitch" role="img" aria-label="Sân bóng chiến thuật">
+
+            <!-- Đường kẻ sân CSS -->
+            <div class="pitch-field">
+              <!-- Vạch giữa sân -->
+              <div class="pitch-line pitch-center-line"></div>
+              <!-- Vòng tròn giữa sân -->
+              <div class="pitch-line pitch-center-circle"></div>
+              <!-- Điểm giữa sân -->
+              <div class="pitch-line pitch-center-dot"></div>
+
+              <!-- Vòng cấm trên -->
+              <div class="pitch-line pitch-penalty-top"></div>
+              <div class="pitch-line pitch-goal-top"></div>
+              <div class="pitch-line pitch-penalty-arc-top"></div>
+
+              <!-- Vòng cấm dưới -->
+              <div class="pitch-line pitch-penalty-bottom"></div>
+              <div class="pitch-line pitch-goal-bottom"></div>
+              <div class="pitch-line pitch-penalty-arc-bottom"></div>
+
+              <!-- Container cầu thủ (JS render vào đây) -->
+              <div class="players-layer" id="playersLayer" aria-live="polite">
+                <!-- JS render 11 cầu thủ vào đây -->
+              </div>
+            </div>
+
+          </div><!-- /.pitch -->
+
+          <!-- Tooltip box (hidden, JS sẽ định vị và hiện khi hover) -->
+          <div class="player-tooltip" id="playerTooltip" role="tooltip" aria-hidden="true">
+            <div class="tooltip-inner-wrap">
+              <div class="tooltip-header">
+                <span class="tooltip-number" id="ttNumber">10</span>
+                <div>
+                  <div class="tooltip-name" id="ttName">Lionel Messi</div>
+                  <div class="tooltip-club" id="ttClub">Inter Miami CF</div>
+                </div>
+              </div>
+              <div class="tooltip-divider"></div>
+              <div class="tooltip-stats-grid">
+                <div class="tooltip-stat">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span class="tt-label">Vị trí</span>
+                  <span class="tt-value" id="ttPosition">CF</span>
+                </div>
+                <div class="tooltip-stat">
+                  <i class="fas fa-ruler-vertical"></i>
+                  <span class="tt-label">Chiều cao</span>
+                  <span class="tt-value" id="ttHeight">170cm</span>
+                </div>
+                <div class="tooltip-stat">
+                  <i class="fas fa-weight-hanging"></i>
+                  <span class="tt-label">Cân nặng</span>
+                  <span class="tt-value" id="ttWeight">72kg</span>
+                </div>
+                <div class="tooltip-stat">
+                  <i class="fas fa-futbol"></i>
+                  <span class="tt-label">Bàn thắng</span>
+                  <span class="tt-value" id="ttGoals">8</span>
+                </div>
+                <div class="tooltip-stat">
+                  <i class="fas fa-hands-helping"></i>
+                  <span class="tt-label">Kiến tạo</span>
+                  <span class="tt-value" id="ttAssists">5</span>
+                </div>
+                <div class="tooltip-stat">
+                  <i class="fas fa-chart-line"></i>
+                  <span class="tt-label">Hiệu suất</span>
+                  <span class="tt-value" id="ttRating">9.1/10</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /.pitch-wrap -->
+
+        <!-- PHẢI: Danh sách đội hình 11 người -->
+        <div class="lineup-list-wrap">
+          <h3 class="lineup-list-title"><i class="fas fa-users me-2"></i>ĐĂNG KÝ ĐỘI HÌNH</h3>
+          <div class="lineup-list" id="lineupList">
+            <!-- JS render danh sách vào đây -->
+          </div>
+        </div>
+
+      </div><!-- /.lineup-layout -->
+
+    </div><!-- /.container -->
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../Shared/global.js"></script>
+  <script src="lineup.js"></script>
+</body>
+</html>
